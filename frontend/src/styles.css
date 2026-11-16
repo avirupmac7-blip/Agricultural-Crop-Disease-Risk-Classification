@@ -236,3 +236,4 @@ legend, .field { font-size: var(--step--1); font-weight: 600; color: var(--soil-
   .sweep, .pulse, .typing i, .chat { animation: none; }
   .crop, .sev-bar span { transition: none; }
 }
+.more-crops { margin-top: 12px; max-width: 320px; }

@@ -19,7 +19,7 @@ a Low/Medium/High **risk level**, a **severity estimate**, a **Grad-CAM-style he
 | Part | State |
 |---|---|
 | API, risk scoring, severity, history, outbreak map, chatbot, i18n, UI | Working, API tests pass (`pytest`) |
-| **Disease classifier** | **Demo mode** (colour heuristic) until you train on Kaggle data. Demo results are flagged in the UI and API and are not real diagnoses |
+| **Disease classifier** | **Demo mode** (colour heuristic) until you train with the Colab notebook. Demo results are flagged in the UI and API and are not real diagnoses |
 | Training / evaluation / Grad-CAM (`backend/training`, `TorchPredictor`) | Written but **not yet run**, so test it on your machine |
 
 ## Run it
@@ -36,23 +36,19 @@ cd frontend && npm run build
 ```
 Tests: `cd backend && python -m pytest`
 
-## Plug in the Kaggle datasets (later step)
-1. Download datasets into `data/raw/` (e.g. PlantVillage for tomato/potato; a rice-leaf and a wheat-disease dataset).
-2. Map folders to the registry labels (`<crop>___<disease>`):
-   ```bash
-   cd backend
-   python training/prepare_dataset.py --src ../data/raw/plantvillage
-   python training/prepare_dataset.py --src ../data/raw/rice --crop rice
-   python training/prepare_dataset.py --src ../data/raw/x --map "Brown spot=rice___brown_spot"   # explicit overrides
-   ```
-   Unmatched folders are listed; add an alias in `prepare_dataset.py` or use `--map`.
-3. Train and evaluate (needs `pip install -r requirements-train.txt`):
-   ```bash
-   python training/train.py --epochs 8
-   python training/evaluate.py          # report + docs/confusion_matrix.png
-   ```
-   This writes `models/model.pt`, `labels.json`, `meta.json`. Restart the API and it switches to **trained** mode
-   automatically. Crops missing from the training data still fall back to demo mode (flagged).
+## Train on many crops (Google Colab)
+Open `notebooks/train_colab.ipynb` in Google Colab (File > Upload notebook), set the runtime to a T4 GPU, add your Kaggle token as the
+Colab secrets `KAGGLE_USERNAME` and `KAGGLE_KEY`, and run all cells. It downloads PlantVillage, PlantDoc and rice, sugarcane, mango,
+banana and wheat sets, merges them into `<crop>___<disease>` classes, trains MobileNetV3, tests it and downloads `cropguard_model.zip`.
+Extra crops: put your own downloads in `/content/extra/<crop>/` (see the notebook).
+
+Copy `model.pt`, `labels.json` and `meta.json` into `models/` and restart the API. Then:
+- the scan page offers **Auto-detect** and lists every trained crop under **More crops**,
+- crops and diseases missing from `crops.yaml` are described from `backend/app/library.yaml` (about 40 crops, 70 diseases) or fall back to a readable name, risk 0.5 and general advice,
+- if you pick a crop but the model is sure it is another one, the result warns you.
+
+Local training is also possible: `python training/prepare_dataset.py --src ... [--crop rice]` per dataset, then `python training/train.py` and `python training/evaluate.py` (needs `pip install -r requirements-train.txt`).
+`notebooks/build_notebook.py` regenerates the notebook from the training scripts.
 
 ## Add a crop or disease
 Edit `backend/app/crops.yaml` only: name (en/hi/kn), `base_risk`, `peak_stages`, advice. No code changes.

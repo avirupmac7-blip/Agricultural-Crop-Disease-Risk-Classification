@@ -21,8 +21,12 @@ function Compare({ before, after, t }) {
 }
 
 export default function Scan({ meta, lang, t, onResult }) {
-  const crops = Object.keys(meta.crops);
-  const [crop, setCrop] = useState(crops[0]);
+  const trained = meta.mode === "trained";
+  const CURATED = ["tomato", "potato", "rice", "wheat"].filter((k) => meta.crops[k]);
+  const more = Object.keys(meta.crops).filter((k) => !CURATED.includes(k))
+    .sort((a, b) => pick(meta.crops[a].name, lang).localeCompare(pick(meta.crops[b].name, lang)));
+  const tiles = trained ? ["auto", ...CURATED] : CURATED;
+  const [crop, setCrop] = useState(trained ? "auto" : CURATED[0]);
   const [stage, setStage] = useState("vegetative");
   const [field, setField] = useState("");
   const [coords, setCoords] = useState(null);
@@ -50,7 +54,7 @@ export default function Scan({ meta, lang, t, onResult }) {
     if (!file) return;
     setBusy(true); setErr(""); setVoiceErr("");
     const fd = new FormData();
-    fd.append("file", file); fd.append("crop", crop); fd.append("stage", stage); fd.append("field", field); fd.append("lang", lang);
+    fd.append("file", file); if (crop !== "auto") fd.append("crop", crop); fd.append("stage", stage); fd.append("field", field); fd.append("lang", lang);
     if (coords) { fd.append("lat", coords.lat); fd.append("lon", coords.lon); }
     try {
       const r = await predict(fd); setRes(r); onResult?.(r);
@@ -101,13 +105,21 @@ export default function Scan({ meta, lang, t, onResult }) {
 
           <fieldset className="crops">
             <legend>{t.crop}</legend>
-            {crops.map((c) => (
+            {tiles.map((c) => (
               <label key={c} className="crop">
                 <input type="radio" name="crop" value={c} checked={crop === c} onChange={() => setCrop(c)} />
-                <CropIcon crop={c} /><span>{pick(meta.crops[c].name, lang)}</span>
+                <CropIcon crop={c} /><span>{c === "auto" ? t.auto : pick(meta.crops[c].name, lang)}</span>
               </label>
             ))}
           </fieldset>
+          {more.length > 0 && (
+            <label className="field more-crops">{t.moreCrops} ({more.length})
+              <select value={more.includes(crop) ? crop : ""} onChange={(e) => e.target.value && setCrop(e.target.value)}>
+                <option value="">{t.pickMore}</option>
+                {more.map((k) => <option key={k} value={k}>{pick(meta.crops[k].name, lang)}</option>)}
+              </select>
+            </label>
+          )}
 
           <fieldset className="chips">
             <legend>{t.stage}</legend>
@@ -146,6 +158,9 @@ export default function Scan({ meta, lang, t, onResult }) {
         <section className="result" ref={resultRef} aria-live="polite">
           {res.demo_mode && <p className="note warn">{t.demo}</p>}
           {res.low_confidence && <p className="note warn">{t.lowconf}</p>}
+          {res.detected_crop && meta.crops[res.detected_crop] && (
+            <p className="note warn">{t.mismatch.replace("{crop}", pick(meta.crops[res.detected_crop].name, lang))}</p>
+          )}
           <div className="result-grid">
             <div className="verdict">
               <Gauge score={res.risk.score} level={res.risk.level} label={`${t.risk}: ${t[res.risk.level]}`} caption={t.of100} />
@@ -175,7 +190,7 @@ export default function Scan({ meta, lang, t, onResult }) {
               <h3>{t.other}</h3>
               <ul className="odds">
                 {res.top3.map((x) => (
-                  <li key={x.disease}><span>{pick(x.name, lang)}</span><b>{Math.round(x.prob * 100)}%</b><i style={{ width: `${Math.round(x.prob * 100)}%` }} /></li>
+                  <li key={`${x.crop}-${x.disease}`}><span>{res.auto_detected ? `${pick(meta.crops[x.crop].name, lang)}: ` : ""}{pick(x.name, lang)}</span><b>{Math.round(x.prob * 100)}%</b><i style={{ width: `${Math.round(x.prob * 100)}%` }} /></li>
                 ))}
               </ul>
             </div>

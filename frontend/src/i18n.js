@@ -3,6 +3,7 @@ export const LANGS = { en: "English", hi: "हिन्दी", kn: "ಕನ್�
 export const SPEECH = { en: "en-IN", hi: "hi-IN", kn: "kn-IN" };
 export const STR = {
   en: { app: "CropGuard", tagline: "Leaf-scan crop disease risk", scan: "Scan", history: "History", map: "Outbreak map",
+    auto: "Auto-detect", autoHint: "Let the model recognise the crop", moreCrops: "More crops", pickMore: "Choose another crop…", mismatch: "This looks like {crop}, not the crop you picked. Check the crop and scan again.",
     crop: "Crop", stage: "Growth stage", field: "Field name (optional)", location: "Use my location", located: "Location added",
     upload: "Take or choose a leaf photo", analyse: "Analyse leaf", analysing: "Analysing…", risk: "Risk", low: "Low", medium: "Medium", high: "High",
     confidence: "Confidence", severity: "Severity", none: "None", mild: "Mild", moderate: "Moderate", severe: "Severe",
@@ -19,6 +20,7 @@ export const STR = {
     tryAsking: "Try asking", legend: "Average risk of each cluster", of100: "out of 100",
     stages: { seedling: "Seedling", vegetative: "Vegetative", flowering: "Flowering", maturity: "Maturity" } },
   hi: { app: "क्रॉपगार्ड", tagline: "पत्ती स्कैन से फसल रोग जोखिम", scan: "स्कैन", history: "इतिहास", map: "प्रकोप नक्शा",
+    auto: "स्वतः पहचानें", autoHint: "मॉडल को फसल पहचानने दें", moreCrops: "अन्य फसलें", pickMore: "दूसरी फसल चुनें…", mismatch: "यह {crop} जैसा दिखता है, आपकी चुनी फसल जैसा नहीं। फसल जाँचकर फिर स्कैन करें।",
     crop: "फसल", stage: "विकास अवस्था", field: "खेत का नाम (वैकल्पिक)", location: "मेरा स्थान उपयोग करें", located: "स्थान जोड़ा गया",
     upload: "पत्ती की फ़ोटो लें या चुनें", analyse: "पत्ती जाँचें", analysing: "जाँच हो रही है…", risk: "जोखिम", low: "कम", medium: "मध्यम", high: "अधिक",
     confidence: "विश्वास", severity: "गंभीरता", none: "कोई नहीं", mild: "हल्का", moderate: "मध्यम", severe: "गंभीर",
@@ -35,6 +37,7 @@ export const STR = {
     tryAsking: "यह पूछकर देखें", legend: "हर समूह का औसत जोखिम", of100: "100 में से",
     stages: { seedling: "अंकुर", vegetative: "वानस्पतिक", flowering: "फूल", maturity: "परिपक्वता" } },
   kn: { app: "ಕ್ರಾಪ್‌ಗಾರ್ಡ್", tagline: "ಎಲೆ ಸ್ಕ್ಯಾನ್ ಮೂಲಕ ಬೆಳೆ ರೋಗ ಅಪಾಯ", scan: "ಸ್ಕ್ಯಾನ್", history: "ಇತಿಹಾಸ", map: "ಪ್ರಕೋಪ ನಕ್ಷೆ",
+    auto: "ತಾನಾಗಿ ಗುರುತಿಸಿ", autoHint: "ಮಾದರಿಯೇ ಬೆಳೆಯನ್ನು ಗುರುತಿಸಲಿ", moreCrops: "ಇತರ ಬೆಳೆಗಳು", pickMore: "ಬೇರೆ ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ…", mismatch: "ಇದು ನೀವು ಆರಿಸಿದ ಬೆಳೆಯಂತಿಲ್ಲ, {crop} ಆಗಿ ಕಾಣುತ್ತದೆ. ಬೆಳೆಯನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
     crop: "ಬೆಳೆ", stage: "ಬೆಳವಣಿಗೆ ಹಂತ", field: "ಹೊಲದ ಹೆಸರು (ಐಚ್ಛಿಕ)", location: "ನನ್ನ ಸ್ಥಳ ಬಳಸಿ", located: "ಸ್ಥಳ ಸೇರಿಸಲಾಗಿದೆ",
     upload: "ಎಲೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಆರಿಸಿ", analyse: "ಎಲೆ ವಿಶ್ಲೇಷಿಸಿ", analysing: "ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ…", risk: "ಅಪಾಯ", low: "ಕಡಿಮೆ", medium: "ಮಧ್ಯಮ", high: "ಹೆಚ್ಚು",
     confidence: "ವಿಶ್ವಾಸ", severity: "ತೀವ್ರತೆ", none: "ಇಲ್ಲ", mild: "ಸೌಮ್ಯ", moderate: "ಮಧ್ಯಮ", severe: "ತೀವ್ರ",

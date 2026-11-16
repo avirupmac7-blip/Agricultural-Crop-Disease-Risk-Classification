@@ -60,16 +60,22 @@ class TorchPredictor:
         return (t - self.mean) / self.std
 
     def predict(self, img, crop, analysis):
+        """crop=None -> auto-detect: choose among ALL trained labels. Otherwise restrict to that crop."""
         torch = self.torch
         x = self._tensor(img).requires_grad_(True)
         acts, grads = [], []
         h1 = self.target_layer.register_forward_hook(lambda m, i, o: acts.append(o))
         h2 = self.target_layer.register_full_backward_hook(lambda m, gi, go: grads.append(go[0]))
         logits = self.model(x)[0]
-        # restrict to the chosen crop's classes
-        idxs = [i for i, l in enumerate(self.labels) if l.startswith(crop + "___")]
-        if not idxs:   # crop not in the training data yet -> demo guess, clearly flagged
-            r = DemoPredictor().predict(img, crop, analysis); r["fallback_demo"] = True; return r
+        everything = torch.softmax(logits, 0).detach()
+        best_all = int(everything.argmax())
+        if crop:
+            idxs = [i for i, l in enumerate(self.labels) if l.startswith(crop + "___")]
+            if not idxs:   # crop not in the training data -> demo guess, clearly flagged
+                h1.remove(); h2.remove()
+                r = DemoPredictor().predict(img, crop, analysis); r["fallback_demo"] = True; return r
+        else:
+            idxs = list(range(len(self.labels)))
         sub = logits[idxs]
         probs_t = torch.softmax(sub, 0)
         j = int(probs_t.argmax())
@@ -79,9 +85,15 @@ class TorchPredictor:
         w = grads[0].mean(dim=(2, 3), keepdim=True)
         cam = torch.relu((w * acts[0]).sum(1))[0].detach().numpy()
         cam = (cam - cam.min()) / (cam.max() - cam.min() + 1e-8)
-        names = [self.labels[i].split("___", 1)[1] for i in idxs]
-        probs = {n: float(p) for n, p in zip(names, probs_t.detach().numpy())}
-        return {"disease": names[j], "confidence": float(probs_t[j]), "probs": probs, "heat": cam}
+        labels = [self.labels[i] for i in idxs]
+        probs = {l: float(p) for l, p in zip(labels, probs_t.detach().numpy())}
+        best_crop, best_dis = labels[j].split("___", 1)
+        out = {"crop": best_crop, "disease": best_dis, "confidence": float(probs_t[j]), "probs": probs, "heat": cam}
+        if crop:  # does the model think this is a different crop altogether?
+            other = self.labels[best_all].split("___", 1)[0]
+            if other != crop and float(everything[best_all]) >= 0.6:
+                out["detected_crop"] = other
+        return out
 
 
 _predictor = None

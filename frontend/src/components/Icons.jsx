@@ -1,6 +1,8 @@
 // Small hand-drawn SVG marks: crops, logo and a few UI glyphs. No icon library needed.
 export function CropIcon({ crop }) {
   const common = { viewBox: "0 0 48 48", width: 44, height: 44, "aria-hidden": true };
+  if (crop === "auto") return (
+    <svg {...common} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M10 38C10 20 22 9 40 8c0 18-10 30-27 30" fill="#2F7D32" opacity=".9" /><path d="M10 40C18 30 26 22 36 14" stroke="#fff" strokeWidth="2" /><circle cx="37" cy="37" r="7" stroke="#E3A008" strokeWidth="2.5" /><path d="m42 42 4 4" stroke="#E3A008" strokeWidth="2.5" /></svg>);
   if (crop === "tomato") return (
     <svg {...common}><circle cx="24" cy="27" r="15" fill="#C8372D" /><path d="M24 14c-3-4-8-3-9-1 3 0 5 1 6 3-3 0-5 2-5 4 3-2 6-2 8 0 2-2 5-2 8 0 0-2-2-4-5-4 1-2 3-3 6-3-1-2-6-3-9 1z" fill="#2F7D32" /><ellipse cx="18" cy="23" rx="3" ry="5" fill="#fff" opacity=".22" /></svg>);
   if (crop === "potato") return (

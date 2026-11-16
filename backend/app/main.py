@@ -25,10 +25,13 @@ def get_crops():
 
 
 @app.post("/api/predict")
-async def predict(file: UploadFile = File(...), crop: str = Form(...), stage: str | None = Form(None),
+async def predict(file: UploadFile = File(...), crop: str | None = Form(None), stage: str | None = Form(None),
                   field: str = Form(""), lat: float | None = Form(None), lon: float | None = Form(None),
                   lang: str = Form("en")):
-    if crop not in registry.crops():
+    if crop in ("", "auto"):
+        crop = None
+    crop_given = crop is not None
+    if crop and crop not in registry.crops():
         raise HTTPException(400, f"Unknown crop '{crop}'. Choose from {list(registry.crops())}")
     if stage and stage not in registry.stages():
         raise HTTPException(400, f"Unknown stage '{stage}'. Choose from {registry.stages()}")
@@ -43,7 +46,10 @@ async def predict(file: UploadFile = File(...), crop: str = Form(...), stage: st
     if not an["leaf_found"]:
         raise HTTPException(422, "No leaf detected. Retake the photo with the leaf filling the frame in good light.")
     pred = get_predictor()
+    if crop is None and pred.mode != "trained":
+        raise HTTPException(400, "Auto-detect needs a trained model (see notebooks/train_colab.ipynb). Pick a crop for now.")
     res = pred.predict(img, crop, an)
+    crop = res.get("crop", crop)
     disease_key = res["disease"]
     sev = an["severity"] if disease_key != "healthy" else min(an["severity"], 0.03)
     r = risk.score(crop, disease_key, sev, res["confidence"], stage)
@@ -52,12 +58,17 @@ async def predict(file: UploadFile = File(...), crop: str = Form(...), stage: st
                           confidence=res["confidence"], severity=sev, risk_score=r["score"], risk_level=r["level"],
                           lat=lat, lon=lon, demo=int(pred.mode == "demo" or bool(res.get("fallback_demo"))))
     top = sorted(res["probs"].items(), key=lambda kv: -kv[1])[:3]
+    top3 = []
+    for k, v in top:
+        c, dk = k.split("___", 1) if "___" in k else (crop, k)
+        top3.append({"crop": c, "disease": dk, "name": registry.disease(c, dk)["name"], "prob": round(v, 3)})
     return {
         "id": scan_id, "mode": pred.mode, "demo_mode": pred.mode == "demo" or bool(res.get("fallback_demo")), "crop": crop, "stage": stage,
         "disease": disease_key, "disease_name": d["name"], "advice": d["advice"],
         "confidence": round(res["confidence"], 3),
         "low_confidence": res["confidence"] < 0.5,
-        "top3": [{"disease": k, "name": registry.disease(crop, k)["name"], "prob": round(v, 3)} for k, v in top],
+        "top3": top3, "crop_name": registry.crops()[crop]["name"], "auto_detected": res.get("crop") is not None and not crop_given,
+        "detected_crop": res.get("detected_crop"),
         "severity": {"fraction": round(sev, 3), "label": vision.severity_label(sev)},
         "risk": r,
         "heatmap_png_b64": vision.heat_to_overlay_b64(img, res["heat"]),
