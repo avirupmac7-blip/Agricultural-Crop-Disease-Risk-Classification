@@ -4,6 +4,17 @@ Web app (FastAPI + React) that takes a leaf photo for **tomato, potato, rice or 
 a Low/Medium/High **risk level**, a **severity estimate**, a **Grad-CAM-style heatmap**, treatment advice
 (English / हिन्दी / ಕನ್ನಡ, with voice output), scan history with trends, an outbreak map and a built-in chatbot.
 
+## Screenshots
+| Scan result (risk, severity, heatmap, advice) | Scan history and risk trend |
+|---|---|
+| ![Scan result](docs/scan.png) | ![History](docs/history.png) |
+
+| Outbreak map | Chatbot |
+|---|---|
+| ![Outbreak map](docs/map.png) | ![Chatbot](docs/chat.png) |
+
+*Screenshots are from demo mode (no trained model yet).*
+
 ## Status
 | Part | State |
 |---|---|
