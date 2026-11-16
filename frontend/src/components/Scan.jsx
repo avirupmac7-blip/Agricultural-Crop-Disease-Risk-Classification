@@ -1,6 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { predict } from "../api.js";
 import { pick, SPEECH } from "../i18n.js";
+import { CropIcon, Icon } from "./Icons.jsx";
+import Gauge from "./Gauge.jsx";
+
+function Compare({ before, after, t }) {
+  const [pos, setPos] = useState(50);
+  return (
+    <figure className="compare">
+      <div className="compare-stage">
+        <img src={after} alt={t.heatmap} />
+        <img src={before} alt={t.original} className="compare-top" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
+        <span className="compare-line" style={{ left: `${pos}%` }} aria-hidden="true" />
+        <input type="range" min="0" max="100" value={pos} onChange={(e) => setPos(+e.target.value)} aria-label={t.compare} />
+        <span className="tag left">{t.original}</span><span className="tag right">{t.heatmap}</span>
+      </div>
+      <figcaption>{t.compare}</figcaption>
+    </figure>
+  );
+}
 
 export default function Scan({ meta, lang, t, onResult }) {
   const crops = Object.keys(meta.crops);
@@ -12,12 +30,13 @@ export default function Scan({ meta, lang, t, onResult }) {
   const [preview, setPreview] = useState(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [voiceErr, setVoiceErr] = useState("");
   const [res, setRes] = useState(null);
   const [speaking, setSpeaking] = useState(false);
-  const inputRef = useRef();
+  const inputRef = useRef(), resultRef = useRef();
 
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
-  useEffect(() => { window.speechSynthesis?.cancel(); setSpeaking(false); }, [lang]);
+  useEffect(() => { window.speechSynthesis?.cancel(); setSpeaking(false); setVoiceErr(""); }, [lang]);
 
   const choose = (f) => {
     if (!f) return;
@@ -25,78 +44,144 @@ export default function Scan({ meta, lang, t, onResult }) {
     setPreview(URL.createObjectURL(f));
   };
   const locate = () => navigator.geolocation?.getCurrentPosition(
-    (p) => setCoords({ lat: p.coords.latitude, lon: p.coords.longitude }), () => setErr("Location permission denied"));
+    (p) => setCoords({ lat: p.coords.latitude, lon: p.coords.longitude }), () => setErr("Location permission was denied. You can still scan without it."));
 
   const submit = async () => {
     if (!file) return;
-    setBusy(true); setErr("");
+    setBusy(true); setErr(""); setVoiceErr("");
     const fd = new FormData();
     fd.append("file", file); fd.append("crop", crop); fd.append("stage", stage); fd.append("field", field); fd.append("lang", lang);
     if (coords) { fd.append("lat", coords.lat); fd.append("lon", coords.lon); }
-    try { const r = await predict(fd); setRes(r); onResult?.(r); }
-    catch (e) { setErr(e.message); setRes(null); }
+    try {
+      const r = await predict(fd); setRes(r); onResult?.(r);
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    } catch (e) { setErr(e.message); setRes(null); }
     setBusy(false);
   };
 
-  const speak = () => {
+  // Browsers load voices late; wait (up to 1.5s) so the first click works.
+  const loadVoices = () => new Promise((resolve) => {
     const synth = window.speechSynthesis;
-    if (!synth) return setErr("Voice output is not supported in this browser");
+    const now = synth.getVoices();
+    if (now.length) return resolve(now);
+    const done = () => resolve(synth.getVoices());
+    synth.addEventListener("voiceschanged", done, { once: true });
+    setTimeout(done, 1500);
+  });
+
+  const speak = async () => {
+    const synth = window.speechSynthesis;
+    if (!synth) return setVoiceErr(t.noSpeech);
     if (speaking) { synth.cancel(); return setSpeaking(false); }
-    const lvl = t[res.risk.level];
-    const text = `${pick(meta.crops[res.crop].name, lang)}. ${pick(res.disease_name, lang)}. ${t.risk}: ${lvl}. ${pick(res.advice, lang)}`;
+    setVoiceErr("");
+    const voices = await loadVoices();
+    const want = SPEECH[lang].toLowerCase();
+    const voice = voices.find((v) => v.lang.toLowerCase().replace("_", "-") === want)
+      || voices.find((v) => v.lang.toLowerCase().startsWith(lang));
+    if (!voice && lang !== "en") return setVoiceErr(t.noVoice);   // no Hindi/Kannada voice installed
+    const text = `${pick(meta.crops[res.crop].name, lang)}. ${pick(res.disease_name, lang)}. ${t.risk}: ${t[res.risk.level]}. ${pick(res.advice, lang)}`;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = SPEECH[lang];
-    const v = synth.getVoices().find((x) => x.lang.toLowerCase().startsWith(lang));
-    if (v) u.voice = v;
+    if (voice) u.voice = voice;
     u.onend = () => setSpeaking(false);
-    setSpeaking(true); synth.speak(u);
+    u.onerror = () => { setSpeaking(false); setVoiceErr(t.noVoice); };
+    synth.cancel();            // clear any stuck queue (a known Chrome/Safari quirk)
+    setSpeaking(true);
+    synth.speak(u);
   };
 
+  const sevPct = res ? res.severity.fraction * 100 : 0;
+
   return (
-    <section>
-      <div className="card form">
-        <label>{t.crop}
-          <select value={crop} onChange={(e) => setCrop(e.target.value)}>
-            {crops.map((c) => <option key={c} value={c}>{pick(meta.crops[c].name, lang)}</option>)}
-          </select></label>
-        <label>{t.stage}
-          <select value={stage} onChange={(e) => setStage(e.target.value)}>
-            {meta.stages.map((s) => <option key={s} value={s}>{t.stages[s]}</option>)}
-          </select></label>
-        <label>{t.field}<input value={field} onChange={(e) => setField(e.target.value)} placeholder="North plot" /></label>
-        <button type="button" className="ghost" onClick={locate}>{coords ? `✓ ${t.located}` : `📍 ${t.location}`}</button>
-        <input ref={inputRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => choose(e.target.files[0])} />
-        <button type="button" className="drop" onClick={() => inputRef.current.click()}>
-          {preview ? <img src={preview} alt="leaf preview" /> : <span>📷 {t.upload}</span>}
-        </button>
-        <button className="primary" disabled={!file || busy} onClick={submit}>{busy ? t.analysing : t.analyse}</button>
-        {err && <div className="banner bad">{err}</div>}
-      </div>
+    <>
+      <section className="scan">
+        <div className="scan-copy">
+          <h1>{t.headline}</h1>
+          <p className="lede">{t.sub}</p>
+
+          <fieldset className="crops">
+            <legend>{t.crop}</legend>
+            {crops.map((c) => (
+              <label key={c} className="crop">
+                <input type="radio" name="crop" value={c} checked={crop === c} onChange={() => setCrop(c)} />
+                <CropIcon crop={c} /><span>{pick(meta.crops[c].name, lang)}</span>
+              </label>
+            ))}
+          </fieldset>
+
+          <fieldset className="chips">
+            <legend>{t.stage}</legend>
+            {meta.stages.map((s) => (
+              <label key={s} className="chip">
+                <input type="radio" name="stage" value={s} checked={stage === s} onChange={() => setStage(s)} /><span>{t.stages[s]}</span>
+              </label>
+            ))}
+          </fieldset>
+
+          <div className="row">
+            <label className="field">{t.field}<input value={field} onChange={(e) => setField(e.target.value)} placeholder="North plot" /></label>
+            <button type="button" className={`btn quiet ${coords ? "done" : ""}`} onClick={locate}>
+              <Icon name={coords ? "check" : "pin"} size={18} />{coords ? t.located : t.location}
+            </button>
+          </div>
+        </div>
+
+        <div className="scan-shot">
+          <input ref={inputRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => choose(e.target.files[0])} />
+          <button type="button" className={`finder ${preview ? "has-photo" : ""} ${busy ? "busy" : ""}`} onClick={() => inputRef.current.click()}
+            aria-label={preview ? t.change : t.upload}>
+            <i className="c tl" /><i className="c tr" /><i className="c bl" /><i className="c br" />
+            {preview ? <img src={preview} alt="" /> : <span className="finder-hint"><Icon name="camera" size={34} />{t.upload}</span>}
+            {busy && <span className="sweep" aria-hidden="true" />}
+          </button>
+          <div className="shot-actions">
+            <button className="btn primary" disabled={!file || busy} onClick={submit}>{busy ? t.analysing : t.analyse}</button>
+            {preview && !busy && <button type="button" className="btn link" onClick={() => inputRef.current.click()}>{t.change}</button>}
+          </div>
+          {err && <p className="note bad" role="alert">{err}</p>}
+        </div>
+      </section>
 
       {res && (
-        <div className="card result">
-          {res.demo_mode && <div className="banner warn">{t.demo}</div>}
-          {res.low_confidence && <div className="banner warn">{t.lowconf}</div>}
-          <div className="head">
-            <div>
+        <section className="result" ref={resultRef} aria-live="polite">
+          {res.demo_mode && <p className="note warn">{t.demo}</p>}
+          {res.low_confidence && <p className="note warn">{t.lowconf}</p>}
+          <div className="result-grid">
+            <div className="verdict">
+              <Gauge score={res.risk.score} level={res.risk.level} label={`${t.risk}: ${t[res.risk.level]}`} caption={t.of100} />
               <h2>{pick(res.disease_name, lang)}</h2>
-              <p className="muted">{pick(meta.crops[res.crop].name, lang)} · {t.confidence} {Math.round(res.confidence * 100)}%</p>
+              <p className="muted">{pick(meta.crops[res.crop].name, lang)}, {t.confidence.toLowerCase()} {Math.round(res.confidence * 100)}%</p>
+
+              <div className="sev">
+                <div className="sev-head"><span>{t.severity}</span><b>{t[res.severity.label]}, {sevPct.toFixed(1)}%</b></div>
+                <div className="sev-bar"><span style={{ width: `${Math.min(100, sevPct)}%` }} /><i style={{ left: "10%" }} /><i style={{ left: "30%" }} /></div>
+              </div>
+              {res.disease !== "healthy" && res.risk.stage_factor !== 1 && (
+                <p className="stage-note">{res.risk.stage_factor > 1 ? t.stageUp : t.stageDown}</p>
+              )}
             </div>
-            <span className={`badge ${res.risk.level}`}>{t.risk}: {t[res.risk.level]} ({Math.round(res.risk.score * 100)})</span>
+
+            <Compare before={preview} after={`data:image/png;base64,${res.heatmap_png_b64}`} t={t} />
           </div>
-          <div className="meter"><div style={{ width: `${Math.min(100, res.severity.fraction * 100 * 2)}%` }} /></div>
-          <p className="muted">{t.severity}: {t[res.severity.label]} ({(res.severity.fraction * 100).toFixed(1)}% )</p>
-          <div className="pair">
-            <figure><img src={preview} alt={t.original} /><figcaption>{t.original}</figcaption></figure>
-            <figure><img src={`data:image/png;base64,${res.heatmap_png_b64}`} alt={t.heatmap} /><figcaption>{t.heatmap}</figcaption></figure>
+
+          <div className="advice">
+            <div>
+              <h3>{t.advice}</h3>
+              <p>{pick(res.advice, lang)}</p>
+              <button className="btn quiet" onClick={speak}><Icon name={speaking ? "stop" : "speaker"} size={18} />{speaking ? t.stop : t.listen}</button>
+              {voiceErr && <p className="note bad" role="alert">{voiceErr}</p>}
+            </div>
+            <div>
+              <h3>{t.other}</h3>
+              <ul className="odds">
+                {res.top3.map((x) => (
+                  <li key={x.disease}><span>{pick(x.name, lang)}</span><b>{Math.round(x.prob * 100)}%</b><i style={{ width: `${Math.round(x.prob * 100)}%` }} /></li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <h3>{t.advice}</h3>
-          <p>{pick(res.advice, lang)}</p>
-          <button className="ghost" onClick={speak}>{speaking ? `⏹ ${t.stop}` : `🔊 ${t.listen}`}</button>
-          <h4>{t.other}</h4>
-          <ul className="top3">{res.top3.map((x) => <li key={x.disease}>{pick(x.name, lang)} <b>{Math.round(x.prob * 100)}%</b></li>)}</ul>
-        </div>
+        </section>
       )}
-    </section>
+    </>
   );
 }

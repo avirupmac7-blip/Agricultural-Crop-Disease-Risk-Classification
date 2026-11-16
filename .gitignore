@@ -7,3 +7,6 @@ data/raw/
 data/processed/
 data/app.db
 models/*.pt
+
+# copies of files Claude sent in chat (saved by the desktop app)
+Claude outputs/

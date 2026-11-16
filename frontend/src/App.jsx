@@ -5,6 +5,7 @@ import Scan from "./components/Scan.jsx";
 import History from "./components/History.jsx";
 import OutbreakMap from "./components/OutbreakMap.jsx";
 import Chat from "./components/Chat.jsx";
+import { Logo } from "./components/Icons.jsx";
 
 export default function App() {
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
@@ -19,24 +20,26 @@ export default function App() {
 
   return (
     <div className="app">
-      <header>
-        <div><h1>🌿 {t.app}</h1><p>{t.tagline}</p></div>
-        <select aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value)}>
-          {Object.entries(LANGS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
+      <header className="topbar">
+        <a className="brand" href="/" onClick={(e) => { e.preventDefault(); setTab("scan"); }}><Logo /><span>{t.app}</span></a>
+        <nav aria-label="Sections">
+          {["scan", "history", "map"].map((k) => (
+            <button key={k} className="tab" aria-current={tab === k ? "page" : undefined} onClick={() => setTab(k)}>{t[k]}</button>
+          ))}
+        </nav>
+        <div className="langs" role="group" aria-label="Language">
+          {Object.entries(LANGS).map(([k, v]) => (
+            <button key={k} lang={k} aria-pressed={lang === k} onClick={() => setLang(k)}>{v}</button>
+          ))}
+        </div>
       </header>
-      <nav>
-        {["scan", "history", "map"].map((k) => (
-          <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{t[k]}</button>
-        ))}
-      </nav>
       <main>
-        {error && <div className="banner bad">API not reachable: {error}. Start the backend on port 8000.</div>}
+        {error && <p className="note bad">The app cannot reach its server ({error}). Start the backend on port 8000, then reload.</p>}
         {meta && tab === "scan" && <Scan meta={meta} lang={lang} t={t} onResult={setLastResult} />}
         {tab === "history" && <History meta={meta} lang={lang} t={t} />}
         {tab === "map" && <OutbreakMap meta={meta} lang={lang} t={t} />}
       </main>
-      <Chat lang={lang} t={t} context={lastResult && { crop: lastResult.crop, disease: lastResult.disease }} />
+      <Chat meta={meta} lang={lang} t={t} context={lastResult && { crop: lastResult.crop, disease: lastResult.disease }} />
     </div>
   );
 }
