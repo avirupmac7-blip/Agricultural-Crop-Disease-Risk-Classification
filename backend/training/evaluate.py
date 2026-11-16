@@ -1,0 +1,30 @@
+"""Held-out test evaluation: per-class precision/recall/F1 + confusion matrix image (docs/confusion_matrix.png)."""
+import json, sys
+from pathlib import Path
+import numpy as np, torch, torchvision
+from PIL import Image
+from torchvision import transforms as T
+from sklearn.metrics import classification_report, confusion_matrix
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parents[2]
+M = ROOT / "models"
+labels = json.loads((M / "labels.json").read_text())
+test = json.loads((M / "split.json").read_text())["test"]
+m = torchvision.models.mobilenet_v3_small(weights=None)
+m.classifier[-1] = torch.nn.Linear(m.classifier[-1].in_features, len(labels))
+m.load_state_dict(torch.load(M / "model.pt", map_location="cpu")); m.eval()
+tf = T.Compose([T.Resize((224, 224)), T.ToTensor(), T.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])])
+yt, yp = [], []
+with torch.no_grad():
+    for p, y in test:
+        yp.append(int(m(tf(Image.open(p).convert("RGB")).unsqueeze(0)).argmax())); yt.append(y)
+print(classification_report(yt, yp, labels=range(len(labels)), target_names=labels, zero_division=0))
+cm = confusion_matrix(yt, yp, labels=range(len(labels)))
+fig, ax = plt.subplots(figsize=(max(6, len(labels) * .6),) * 2)
+ax.imshow(cm, cmap="Greens"); ax.set_xticks(range(len(labels))); ax.set_yticks(range(len(labels)))
+ax.set_xticklabels(labels, rotation=90, fontsize=7); ax.set_yticklabels(labels, fontsize=7)
+ax.set_xlabel("Predicted"); ax.set_ylabel("True"); plt.tight_layout()
+(ROOT / "docs").mkdir(exist_ok=True); plt.savefig(ROOT / "docs/confusion_matrix.png", dpi=150)
+print("accuracy", float((np.array(yt) == np.array(yp)).mean()), "| saved docs/confusion_matrix.png")

@@ -1,0 +1,5 @@
+# only needed for training / trained-model inference
+torch>=2.2
+torchvision>=0.17
+scikit-learn>=1.4
+matplotlib>=3.8
