@@ -20,7 +20,7 @@ trains a MobileNetV3 classifier on the Colab GPU, tests it, and gives you three 
 **Before you start:** Runtime > Change runtime type > **T4 GPU**.
 
 **What you must supply:** a free Kaggle API token (kaggle.com > Settings > API > *Create New Token*). Add it in Colab's
-left sidebar under the key icon (*Secrets*) as `KAGGLE_USERNAME` and `KAGGLE_KEY`, and switch "Notebook access" on.
+left sidebar under the key icon (*Secrets*): either one secret `KAGGLE_API_TOKEN` (the new single token) or the pair `KAGGLE_USERNAME` + `KAGGLE_KEY`. Switch "Notebook access" on.
 Without it the Kaggle sources are skipped; the Hugging Face and Zenodo sources still work.
 
 **Honest limits:** a crop is only recognised if some dataset here contains photos of it. Lab-style datasets (PlantVillage) score very high but
@@ -38,14 +38,18 @@ for n in ("labels.py", "prepare_dataset.py", "train.py", "evaluate.py"):
 md("## 2. Kaggle sign-in")
 code("""
 import os
-try:
-    from google.colab import userdata
-    os.environ["KAGGLE_USERNAME"] = userdata.get("KAGGLE_USERNAME")
-    os.environ["KAGGLE_KEY"] = userdata.get("KAGGLE_KEY")
-    print("Kaggle credentials loaded from Colab secrets")
-except Exception as e:
-    print("No Colab secrets found (", type(e).__name__, "). Kaggle sources will fail unless you run kagglehub.login() below.")
-# import kagglehub; kagglehub.login()   # uncomment to type your username/token instead
+from google.colab import userdata
+def secret(name):
+    try: return userdata.get(name)
+    except Exception: return None
+tok = secret("KAGGLE_API_TOKEN")          # new-style single token (starts with KGAT_)
+user, key = secret("KAGGLE_USERNAME"), secret("KAGGLE_KEY")   # old-style pair from kaggle.json
+if tok:
+    os.environ["KAGGLE_API_TOKEN"] = tok; print("Kaggle: using KAGGLE_API_TOKEN")
+elif user and key:
+    os.environ["KAGGLE_USERNAME"], os.environ["KAGGLE_KEY"] = user, key; print("Kaggle: using username + key")
+else:
+    print("No Kaggle secret found. Kaggle sources will fail; the Hugging Face and Zenodo ones still work.")
 """)
 md("""
 ## 3. Choose datasets
