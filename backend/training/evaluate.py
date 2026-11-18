@@ -8,7 +8,7 @@ from sklearn.metrics import classification_report, confusion_matrix
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[min(2, len(Path(__file__).resolve().parents) - 1)]
 M = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "models"      # optional: python evaluate.py <models_dir>
 DOCS = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs"
 labels = json.loads((M / "labels.json").read_text())
