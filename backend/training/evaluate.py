@@ -20,7 +20,11 @@ tf = T.Compose([T.Resize((224, 224)), T.ToTensor(), T.Normalize([0.485, 0.456, 0
 yt, yp = [], []
 with torch.no_grad():
     for p, y in test:
-        yp.append(int(m(tf(Image.open(p).convert("RGB")).unsqueeze(0)).argmax())); yt.append(y)
+        try:
+            x = tf(Image.open(p).convert("RGB")).unsqueeze(0)
+        except Exception:
+            continue                                  # unreadable file: skip
+        yp.append(int(m(x).argmax())); yt.append(y)
 print(classification_report(yt, yp, labels=range(len(labels)), target_names=labels, zero_division=0))
 cm = confusion_matrix(yt, yp, labels=range(len(labels)))
 fig, ax = plt.subplots(figsize=(max(6, len(labels) * .45),) * 2)

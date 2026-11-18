@@ -18,8 +18,13 @@ class Files(Dataset):
         self.items, self.tf = items, tf
     def __len__(self): return len(self.items)
     def __getitem__(self, i):
-        p, y = self.items[i]
-        return self.tf(Image.open(p).convert("RGB")), y
+        for k in range(len(self.items)):          # skip unreadable/corrupt files instead of crashing mid-training
+            p, y = self.items[(i + k) % len(self.items)]
+            try:
+                return self.tf(Image.open(p).convert("RGB")), y
+            except Exception:
+                continue
+        raise RuntimeError("no readable images")
 
 
 def main():
