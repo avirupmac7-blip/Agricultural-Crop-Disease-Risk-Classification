@@ -1,5 +1,7 @@
 """Rule-based assistant grounded in crops.yaml (no external API, works offline, 3 languages).
 It matches crop + disease names (in any supported language) and intent keywords."""
+import re
+from difflib import SequenceMatcher
 from . import registry
 
 T = {
@@ -19,13 +21,37 @@ T = {
            "list": "{crop} ರೋಗಗಳು: {ds}.",
            "risk": "{c} ನಲ್ಲಿ {d} ಮೂಲ ಅಪಾಯ {r}/100. ಈ ಹಂತಗಳಲ್ಲಿ ಅಪಾಯ ಹೆಚ್ಚು: {st}."},
 }
+ASK = {"en": "Your last scan found {d} on {c}. Do you want advice on that? Say yes, or ask about a crop or disease by name.",
+       "hi": "आपके पिछले स्कैन में {c} पर {d} मिला था। क्या आप उसकी सलाह चाहते हैं? हाँ कहें, या फसल/रोग का नाम पूछें।",
+       "kn": "ನಿಮ್ಮ ಹಿಂದಿನ ಸ್ಕ್ಯಾನ್‌ನಲ್ಲಿ {c} ಮೇಲೆ {d} ಕಂಡುಬಂದಿತ್ತು. ಅದರ ಸಲಹೆ ಬೇಕೇ? ಹೌದು ಎನ್ನಿ, ಅಥವಾ ಬೆಳೆ/ರೋಗದ ಹೆಸರು ಕೇಳಿ."}
+YES = ("yes", "yeah", "yep", "ok", "okay", "sure", "haan", "han", "हाँ", "हां", "जी", "ಹೌದು")
+# common words that sit close to crop names ("what" ~ "wheat", "price" ~ "rice")
+NOT_NAMES = {"what", "that", "this", "when", "where", "which", "while", "price", "nice", "mice", "tell", "wheel", "white", "tomatoes"}
 GREET = ("hi", "hello", "hey", "नमस्ते", "ನಮಸ್ಕಾರ")
 RISK_WORDS = ("risk", "danger", "serious", "जोखिम", "ख़तरा", "खतरा", "ಅಪಾಯ")
 
 
+def _has(name: str, msg: str) -> bool:
+    """True if `name` appears in msg, allowing a typo (e.g. 'tomatto', 'late blite')."""
+    name = name.lower()
+    if name in msg:
+        return True
+    if len(name) < 5 or not name.isascii():   # too short to guess, or Hindi/Kannada: exact only
+        return False
+    words = re.findall(r"[a-z]+", msg)
+    n = len(name.split())
+    for i in range(len(words) - n + 1):
+        w = " ".join(words[i:i + n])
+        if w in NOT_NAMES or w[0] != name[0]:
+            continue
+        if SequenceMatcher(None, name, w).ratio() >= 0.84:
+            return True
+    return False
+
+
 def _match_crop(msg: str):
     for c, cd in registry.crops().items():
-        if c in msg or any(v.lower() in msg for v in cd["name"].values()):
+        if any(_has(n, msg) for n in [c.replace("_", " "), *cd["name"].values()]):
             return c
     return None
 
@@ -36,8 +62,9 @@ def _match_disease(msg: str, crop: str | None):
         for k, d in registry.crops()[c]["diseases"].items():
             if k == "healthy":
                 continue
-            names = [k.replace("_", " ")] + [v.lower() for v in d["name"].values()]
-            if any(n in msg for n in names):
+            names = [k.replace("_", " "), *d["name"].values()]
+            names += [n.replace("leaf ", "").replace(" leaf", "") for n in names if "leaf" in n.lower()]   # "wheat rust" ~ Leaf Rust
+            if any(_has(n, msg) for n in names):
                 return c, k
     return crop, None
 
@@ -48,10 +75,15 @@ def reply(message: str, lang: str = "en", context: dict | None = None) -> str:
     context = context or {}
     if not msg or msg in GREET:
         return t["hello"]
-    crop = _match_crop(msg) or context.get("crop")
-    crop, dis = _match_disease(msg, _match_crop(msg))
-    if not dis and context.get("disease") and context.get("crop") and context["disease"] != "healthy":
-        crop, dis = context["crop"], context["disease"]      # "what should I do?" about the last scan
+    crop = _match_crop(msg)
+    crop, dis = _match_disease(msg, crop)
+    last_ok = context.get("crop") in registry.crops() and context.get("disease") not in (None, "healthy")
+    if not dis and last_ok and msg.strip(" .!") in YES:      # user confirmed the question we asked
+        crop, dis = context["crop"], context["disease"]
+    elif not dis and not crop and last_ok:                   # unclear what they mean: ask, don't guess
+        c, k = context["crop"], context["disease"]
+        return ASK[lang].format(d=registry.pick(registry.disease(c, k)["name"], lang),
+                                c=registry.pick(registry.crops()[c]["name"], lang))
     if crop and dis:
         d = registry.disease(crop, dis)
         name, cname = registry.pick(d["name"], lang), registry.pick(registry.crops()[crop]["name"], lang)

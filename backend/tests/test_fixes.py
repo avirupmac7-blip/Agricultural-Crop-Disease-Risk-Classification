@@ -1,0 +1,33 @@
+from PIL import Image, ImageDraw
+from app import vision, chatbot
+
+
+def scene(bg, spot=False):
+    im = Image.new("RGB", (300, 300), bg)
+    d = ImageDraw.Draw(im)
+    d.ellipse((90, 60, 210, 240), fill=(40, 140, 50))
+    if spot:
+        d.ellipse((130, 120, 170, 160), fill=(120, 70, 30))
+    return im
+
+
+def test_brown_soil_is_not_counted_as_lesion():
+    healthy_on_soil = vision.analyse(scene((140, 95, 55)))["severity"]
+    assert healthy_on_soil < 0.03
+    assert vision.analyse(scene((140, 95, 55), spot=True))["severity"] > 0.06   # a real spot still counts
+
+
+def test_fully_brown_leaf_still_detected():
+    assert vision.analyse(Image.new("RGB", (200, 200), (150, 100, 50)))["leaf_found"]
+
+
+def test_chatbot_typos():
+    assert "Late Blight" in chatbot.reply("tomatto late blite treatment", "en")
+    assert "Wheat" in chatbot.reply("what is wheat rust", "en")
+
+
+def test_chatbot_asks_instead_of_guessing():
+    ctx = {"crop": "potato", "disease": "late_blight"}
+    assert "Do you want advice" in chatbot.reply("what should i do", "en", ctx)
+    assert "Potato - Late Blight" in chatbot.reply("yes", "en", ctx)
+    assert "wheat" not in chatbot.reply("what should i do", "en", ctx).lower()

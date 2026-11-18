@@ -19,14 +19,27 @@ def _hsv(img: Image.Image) -> np.ndarray:
     return np.asarray(img.convert("HSV"), dtype=np.float32) / 255.0
 
 
+def _close(mask: np.ndarray, k: int = 9) -> np.ndarray:
+    """Morphological closing on a downsized mask: joins green patches and fills lesions between them."""
+    h, w = mask.shape
+    small = Image.fromarray((mask * 255).astype("uint8")).resize((max(w // 4, 1), max(h // 4, 1)), Image.NEAREST)
+    small = small.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MinFilter(k))
+    return np.asarray(small.resize((w, h), Image.NEAREST)) > 127
+
+
 def segment(img: Image.Image):
     """Returns (leaf_mask, lesion_mask) boolean arrays.
-    Leaf = reasonably saturated, not near-white/near-black background.
-    Lesion = leaf pixels that are brown/yellow/dark rather than green."""
+    Leaf = coloured pixels (not near-white/near-black). Lesion = leaf pixels that are brown/yellow/dark rather than green.
+    Brown soil looks like a lesion, so when the photo has a clear green leaf we only trust coloured pixels that sit
+    inside or touching the green region (closing). Fully brown leaves (almost no green) fall back to the plain rule."""
     hsv = _hsv(img)
     h, s, v = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
-    leaf = (s > 0.18) & (v > 0.12) & (v < 0.97)
-    green = (h >= 70) & (h <= 170) & (s > 0.25)
+    coloured = (s > 0.18) & (v > 0.12) & (v < 0.97)
+    green = (h >= 70) & (h <= 170) & (s > 0.25) & (v >= 0.28)
+    if green.mean() >= 0.05:
+        leaf = coloured & _close(green)
+    else:
+        leaf = coloured
     dark = (v < 0.28)
     lesion = leaf & (~green | dark)
     return leaf, lesion
