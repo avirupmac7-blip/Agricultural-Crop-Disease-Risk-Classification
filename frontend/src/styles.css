@@ -237,3 +237,22 @@ legend, .field { font-size: var(--step--1); font-weight: 600; color: var(--soil-
   .crop, .sev-bar span { transition: none; }
 }
 .more-crops { margin-top: 12px; max-width: 320px; }
+
+/* scan: drop target + fine print */
+.finder.drag { outline: 3px dashed var(--leaf); outline-offset: 4px; }
+.finder-hint small { display: block; margin-top: 6px; font-size: .78rem; opacity: .75; font-weight: 400; }
+.fineprint { margin: 10px 0 0; font-size: .8rem; color: var(--soil-soft); line-height: 1.45; max-width: 52ch; }
+.shot-actions { flex-wrap: wrap; }
+
+/* guide */
+.guide h1 { margin-bottom: 6px; }
+.guide-pick { max-width: 280px; margin: 18px 0; }
+.guide-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.guide-card { padding: 16px 18px; border: 1px solid var(--rule); border-radius: 12px; background: var(--husk); }
+.guide-card.focus { border-color: var(--leaf); box-shadow: 0 0 0 3px rgba(31,91,52,.18); }
+.guide-card h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.guide-card p { margin: 0 0 8px; line-height: 1.5; max-width: 62ch; }
+.guide-card .meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--soil-soft); margin: 0; }
+.guide-sources { margin-top: 26px; }
+.guide-sources ul { padding-left: 18px; line-height: 1.7; }
+.guide-sources a { overflow-wrap: anywhere; }

@@ -31,3 +31,13 @@ def test_chatbot_asks_instead_of_guessing():
     assert "Do you want advice" in chatbot.reply("what should i do", "en", ctx)
     assert "Potato - Late Blight" in chatbot.reply("yes", "en", ctx)
     assert "wheat" not in chatbot.reply("what should i do", "en", ctx).lower()
+
+
+def test_guide_endpoint():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    g = TestClient(app).get("/api/guide").json()
+    assert {"tomato", "potato", "rice", "wheat"} <= set(g["crops"])
+    t = g["crops"]["tomato"]
+    assert t["sources"] and all(s["url"].startswith("https://") for s in t["sources"])
+    assert "late_blight" in t["diseases"] and "healthy" not in t["diseases"] and g["general_sources"]

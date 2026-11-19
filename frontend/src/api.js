@@ -14,3 +14,4 @@ export const seedOutbreaks = () => fetch("/api/outbreaks/seed", { method: "POST"
 export const chat = (message, lang, context) =>
   fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ message, lang, context }) }).then(j);
+export const getGuide = () => fetch("/api/guide").then(j);

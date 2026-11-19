@@ -20,7 +20,7 @@ function Compare({ before, after, t }) {
   );
 }
 
-export default function Scan({ meta, lang, t, onResult }) {
+export default function Scan({ meta, lang, t, onResult, onGuide }) {
   const trained = meta.mode === "trained";
   const CURATED = ["tomato", "potato", "rice", "wheat"].filter((k) => meta.crops[k]);
   const more = Object.keys(meta.crops).filter((k) => !CURATED.includes(k))
@@ -37,10 +37,21 @@ export default function Scan({ meta, lang, t, onResult }) {
   const [voiceErr, setVoiceErr] = useState("");
   const [res, setRes] = useState(null);
   const [speaking, setSpeaking] = useState(false);
-  const inputRef = useRef(), resultRef = useRef();
+  const inputRef = useRef(), camRef = useRef(), resultRef = useRef();
+  const [drag, setDrag] = useState(false);
 
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
   useEffect(() => { window.speechSynthesis?.cancel(); setSpeaking(false); setVoiceErr(""); }, [lang]);
+
+  // paste an image from the clipboard (Ctrl/Cmd+V), like a search-by-image box
+  useEffect(() => {
+    const onPaste = (e) => {
+      const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith("image/"));
+      if (f) choose(f);
+    };
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  });
 
   const choose = (f) => {
     if (!f) return;
@@ -59,7 +70,7 @@ export default function Scan({ meta, lang, t, onResult }) {
     try {
       const r = await predict(fd); setRes(r); onResult?.(r);
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
-    } catch (e) { setErr(e.message); setRes(null); }
+    } catch (e) { setErr(/leaf/i.test(e.message) ? t.notLeaf : e.message); setRes(null); }
     setBusy(false);
   };
 
@@ -139,17 +150,22 @@ export default function Scan({ meta, lang, t, onResult }) {
         </div>
 
         <div className="scan-shot">
-          <input ref={inputRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => choose(e.target.files[0])} />
-          <button type="button" className={`finder ${preview ? "has-photo" : ""} ${busy ? "busy" : ""}`} onClick={() => inputRef.current.click()}
-            aria-label={preview ? t.change : t.upload}>
+          <input ref={inputRef} type="file" accept="image/*" hidden onChange={(e) => choose(e.target.files[0])} />
+          <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => choose(e.target.files[0])} />
+          <button type="button" className={`finder ${preview ? "has-photo" : ""} ${busy ? "busy" : ""} ${drag ? "drag" : ""}`} onClick={() => inputRef.current.click()}
+            aria-label={preview ? t.change : t.upload}
+            onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
+            onDrop={(e) => { e.preventDefault(); setDrag(false); choose(e.dataTransfer.files[0]); }}>
             <i className="c tl" /><i className="c tr" /><i className="c bl" /><i className="c br" />
-            {preview ? <img src={preview} alt="" /> : <span className="finder-hint"><Icon name="camera" size={34} />{t.upload}</span>}
+            {preview ? <img src={preview} alt="" /> : <span className="finder-hint"><Icon name="camera" size={34} />{t.upload}<small>{t.dropHint}</small></span>}
             {busy && <span className="sweep" aria-hidden="true" />}
           </button>
           <div className="shot-actions">
             <button className="btn primary" disabled={!file || busy} onClick={submit}>{busy ? t.analysing : t.analyse}</button>
+            <button type="button" className="btn quiet" onClick={() => camRef.current.click()}><Icon name="camera" size={18} />{t.takePhoto}</button>
             {preview && !busy && <button type="button" className="btn link" onClick={() => inputRef.current.click()}>{t.change}</button>}
           </div>
+          <p className="fineprint">{t.disclaimer}</p>
           {err && <p className="note bad" role="alert">{err}</p>}
         </div>
       </section>
@@ -183,6 +199,7 @@ export default function Scan({ meta, lang, t, onResult }) {
             <div>
               <h3>{t.advice}</h3>
               <p>{pick(res.advice, lang)}</p>
+              {onGuide && res.disease !== "healthy" && <button className="btn quiet" onClick={() => onGuide(res.crop, res.disease)}><Icon name="check" size={18} />{t.readGuide}</button>}
               <button className="btn quiet" onClick={speak}><Icon name={speaking ? "stop" : "speaker"} size={18} />{speaking ? t.stop : t.listen}</button>
               {voiceErr && <p className="note bad" role="alert">{voiceErr}</p>}
             </div>

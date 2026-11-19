@@ -8,6 +8,10 @@ stages: [seedling, vegetative, flowering, maturity]
 crops:
   tomato:
     name: {en: Tomato, hi: टमाटर, kn: ಟೊಮೆಟೊ}
+    sources:
+      - {title: "TNAU Agritech: tomato diseases", url: "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_veg_tomato.html"}
+      - {title: "ICAR-IIHR: tomato late blight (Indian Horticulture)", url: "https://epubs.icar.org.in/index.php/IndHort/article/download/164935/64599/508183"}
+      - {title: "PlantVillage: tomato disease fact sheets", url: "https://plantvillage.psu.edu/topics/tomato/infos"}
     diseases:
       healthy:
         base_risk: 0.05
@@ -51,6 +55,9 @@ crops:
 
   potato:
     name: {en: Potato, hi: आलू, kn: ಆಲೂಗಡ್ಡೆ}
+    sources:
+      - {title: "ICAR-CPRI: diseases and pests of potato", url: "https://cpri.icar.gov.in/AddLink/getIMG/6065"}
+      - {title: "ICAR-IARI: integrated disease management of potato (Indian Farming)", url: "https://epubs.icar.org.in/index.php/IndFarm/article/download/93538/37679/240598"}
     diseases:
       healthy:
         base_risk: 0.05
@@ -78,6 +85,9 @@ crops:
 
   rice:
     name: {en: Rice, hi: चावल, kn: ಅಕ್ಕಿ (ಭತ್ತ)}
+    sources:
+      - {title: "TNAU Agritech: rice diseases", url: "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_cereals_rice_main.html"}
+      - {title: "FAO: rice integrated crop and pest management", url: "https://nutritionconnect.org/resource-center/rice-integrated-crop-and-pest-management"}
     diseases:
       healthy:
         base_risk: 0.05
@@ -113,6 +123,8 @@ crops:
 
   wheat:
     name: {en: Wheat, hi: गेहूँ, kn: ಗೋಧಿ}
+    sources:
+      - {title: "ICAR journal: management of rust and spot blotch of wheat", url: "https://epubs.icar.org.in/index.php/JWR/article/download/159763/62948/494548"}
     diseases:
       healthy:
         base_risk: 0.05

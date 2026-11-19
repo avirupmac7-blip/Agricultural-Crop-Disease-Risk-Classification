@@ -15,6 +15,24 @@ def health():
     return {"ok": True, "mode": get_predictor().mode}
 
 
+GENERAL_SOURCES = [
+    {"title": "FAO: guidance on integrated pest management for major crop pests and diseases",
+     "url": "https://www.fao.org/pest-and-pesticide-management/news/detail/en/c/1737644"},
+]
+
+
+@app.get("/api/guide")
+def guide():
+    """Text guidance for every crop and disease the app knows, with the official/open sources it should be checked against."""
+    out = {}
+    for c, cd in registry.crops().items():
+        out[c] = {"name": cd["name"], "sources": cd.get("sources", []),
+                  "diseases": {k: {"name": d["name"], "advice": d["advice"], "base_risk": d["base_risk"],
+                                   "peak_stages": d.get("peak_stages", [])}
+                               for k, d in cd["diseases"].items() if k != "healthy"}}
+    return {"crops": out, "general_sources": GENERAL_SOURCES}
+
+
 @app.get("/api/crops")
 def get_crops():
     out = {}
