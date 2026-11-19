@@ -154,6 +154,39 @@ import pandas as pd
 pd.set_option("display.width", 200, "display.max_colwidth", 90)
 print(pd.DataFrame(report, columns=["source", "status", "images", "classes", "skipped / error"]).to_string(index=False))
 """)
+md("""
+## 4b. Add a "not a leaf" class
+Without this the model must call every photo some crop disease, so a keyboard can come out as "maize leaf blight".
+This cell adds everyday non-leaf photos (objects and faces from Caltech-101, indoor rooms, plated food) as one extra class,
+`not_leaf___not_leaf`. The app treats that class as "not a leaf": it shows a warning and saves nothing. Plant-like categories
+(sunflower, bonsai, florist, greenhouse, salads...) are skipped so real leaves are never taught as "not a leaf". No token needed.
+""")
+code("""
+from datasets import load_dataset
+NOT_LEAF_PER_SOURCE = 400
+NL = PROC / "not_leaf___not_leaf"; shutil.rmtree(NL, ignore_errors=True); NL.mkdir(parents=True)
+NOT_LEAF_SOURCES = [   # (dataset, config, split, label column, plant-like classes to skip)
+  ("dpdl-benchmark/caltech101", None, "train", "label",
+   {"bonsai", "joshua_tree", "lotus", "strawberry", "sunflower", "water_lilly", "background_google"}),
+  ("keremberke/indoor-scene-classification", "full", "train", "labels", {"florist", "greenhouse", "grocerystore"}),
+  ("ethz/food101", None, "train", "label",
+   {"beet_salad", "caesar_salad", "caprese_salad", "greek_salad", "seaweed_salad", "edamame"}),
+]
+for ds, cfg, split, col, skip in NOT_LEAF_SOURCES:
+    try:
+        d = load_dataset(ds, cfg, split=split, streaming=True).shuffle(seed=0, buffer_size=2000)
+        names = d.features[col].names
+        n = 0
+        for i, row in enumerate(d):
+            if names[row[col]] in skip: continue
+            row["image"].convert("RGB").save(NL / f"{ds.split('/')[-1]}_{i}.jpg", quality=90)
+            n += 1
+            if n >= NOT_LEAF_PER_SOURCE: break
+        print(f"{ds}: {n} images")
+    except Exception as e:
+        print(f"{ds}: FAILED ({type(e).__name__}: {e}); the others still count")
+print("not_leaf total:", sum(1 for _ in NL.iterdir()))
+""")
 code("""
 # Review the merged label set. Drop tiny classes; they only add noise.
 MIN_IMAGES = 60
@@ -187,12 +220,12 @@ md("""
 ## 7. Download the model files
 Unzip `cropguard_model.zip` and copy `model.pt`, `labels.json` and `meta.json` into your project's `models/` folder, restart the backend
 (`uvicorn app.main:app --reload`) and the scan page will show an **Auto-detect** option plus every trained crop under "More crops".
-`confusion_matrix.png` and the classification report are good material for your project report.
+`confusion_matrix.png`, `report.txt` (per-class precision, recall, F1) and the test accuracy in `meta.json` go in your project report.
 """)
 code("""
 import shutil, json
 assert Path("/content/models/model.pt").exists(), "training did not finish; re-run the Train cell"
-!cd /content/models && zip -q -r /content/cropguard_model.zip model.pt labels.json meta.json confusion_matrix.png
+!cd /content/models && zip -q -r /content/cropguard_model.zip model.pt labels.json meta.json confusion_matrix.png report.txt
 print(json.loads(Path("/content/models/meta.json").read_text()))
 from google.colab import files
 files.download("/content/cropguard_model.zip")

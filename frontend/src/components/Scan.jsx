@@ -202,11 +202,23 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
       {res && (
         <section className="result" ref={resultRef} aria-live="polite">
           {res.demo_mode && <p className="note warn">{t.demo}</p>}
-          {res.ood && <p className="note warn">{t.ood}</p>}
+          {res.ood && <p className="note warn">{res.not_leaf ? t.notLeafModel : t.ood} {t.notSaved}</p>}
           {res.low_confidence && !res.ood && <p className="note warn">{t.lowconf}</p>}
           {res.detected_crop && meta.crops[res.detected_crop] && (
             <p className="note warn">{t.mismatch.replace("{crop}", pick(meta.crops[res.detected_crop].name, lang))}</p>
           )}
+          {res.ood ? (
+            <div className="advice">
+              <div>
+                <h3>{t.oodGuesses}</h3>
+                <ul className="odds">
+                  {res.top3.map((x) => (
+                    <li key={`${x.crop}-${x.disease}`}><span>{meta.crops[x.crop] ? `${pick(meta.crops[x.crop].name, lang)}: ` : ""}{pick(x.name, lang)}</span><b>{Math.round(x.prob * 100)}%</b><i style={{ width: `${Math.round(x.prob * 100)}%` }} /></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : (<>
           <div className="result-grid">
             <div className="verdict">
               <Gauge score={res.risk.score} level={res.risk.level} label={`${t.risk}: ${t[res.risk.level]}`} caption={t.of100} />
@@ -245,6 +257,7 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
               </ul>
             </div>
           </div>
+          </>)}
         </section>
       )}
     </>

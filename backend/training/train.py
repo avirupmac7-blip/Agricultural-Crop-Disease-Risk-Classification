@@ -55,8 +55,11 @@ def main():
     print(f"{len(labels)} classes | train {len(train)} val {len(val)} test {len(test)}")
 
     norm = T.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
-    tf_train = T.Compose([T.RandomResizedCrop(224, scale=(0.7, 1)), T.RandomHorizontalFlip(), T.RandomVerticalFlip(),
-                          T.ColorJitter(0.2, 0.2, 0.2, 0.02), T.ToTensor(), norm])
+    # Strong augmentation so lab-style photos look more like phone photos taken in a field
+    # (zoomed/cropped, tilted, uneven light, slightly out of focus).
+    tf_train = T.Compose([T.RandomResizedCrop(224, scale=(0.35, 1)), T.RandomHorizontalFlip(), T.RandomVerticalFlip(),
+                          T.RandomRotation(25), T.ColorJitter(0.35, 0.35, 0.3, 0.03),
+                          T.RandomApply([T.GaussianBlur(5, sigma=(0.1, 2.0))], p=0.25), T.ToTensor(), norm])
     tf_eval = T.Compose([T.Resize((224, 224)), T.ToTensor(), norm])
     dl = lambda items, tf, sh: DataLoader(Files(items, tf), batch_size=a.batch, shuffle=sh, num_workers=2)
     tr, va = dl(train, tf_train, True), dl(val, tf_eval, False)

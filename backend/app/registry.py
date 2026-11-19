@@ -25,7 +25,8 @@ def _pretty(key: str) -> str:
 def _trained_labels() -> list[str]:
     p = _model_dir() / "labels.json"
     try:
-        return [l for l in json.loads(p.read_text()) if "___" in l]
+        # "not_leaf___..." is a reject class (photos that are not leaves), not a crop
+        return [l for l in json.loads(p.read_text()) if "___" in l and not l.startswith("not_leaf___")]
     except Exception:
         return []
 

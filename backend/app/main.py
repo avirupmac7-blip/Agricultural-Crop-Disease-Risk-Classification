@@ -91,7 +91,9 @@ async def predict(file: UploadFile = File(...), crop: str | None = Form(None), s
     sev = an["severity"] if disease_key != "healthy" else min(an["severity"], 0.03)
     r = risk.score(crop, disease_key, sev, res["confidence"], stage)
     d = registry.disease(crop, disease_key)
-    scan_id = db.add_scan(ts=time.time(), field=field.strip(), crop=crop, stage=stage, disease=disease_key,
+    ood = bool(res.get("ood", False))
+    # An out-of-distribution photo gives no trustworthy disease, so it is not saved to History or the outbreak map.
+    scan_id = None if ood else db.add_scan(ts=time.time(), field=field.strip(), crop=crop, stage=stage, disease=disease_key,
                           confidence=res["confidence"], severity=sev, risk_score=r["score"], risk_level=r["level"],
                           lat=lat, lon=lon, demo=int(pred.mode == "demo" or bool(res.get("fallback_demo"))))
     wx = await run_in_threadpool(weather.fetch, lat, lon) if lat is not None and lon is not None else None
@@ -109,7 +111,7 @@ async def predict(file: UploadFile = File(...), crop: str | None = Form(None), s
         "disease": disease_key, "disease_name": d["name"], "advice": d["advice"],
         "confidence": round(res["confidence"], 3),
         "low_confidence": res["confidence"] < 0.5,
-        "ood": bool(res.get("ood", False)), "ood_score": res.get("ood_score"),
+        "ood": ood, "ood_score": res.get("ood_score"), "not_leaf": bool(res.get("not_leaf", False)), "saved": scan_id is not None,
         "conditions": conditions,
         "top3": top3, "crop_name": registry.crops()[crop]["name"], "auto_detected": res.get("crop") is not None and not crop_given,
         "detected_crop": res.get("detected_crop"),

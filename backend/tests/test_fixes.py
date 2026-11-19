@@ -101,3 +101,36 @@ def test_predict_returns_conditions_and_validates_soil(monkeypatch):
         assert r.json()["ood"] is False
     bad = c.post("/api/predict", files={"file": ("l.png", buf.getvalue(), "image/png")}, data={"crop": "tomato", "soil_ph": "15"})
     assert bad.status_code == 400
+
+
+def test_not_leaf_reject_class_is_never_a_crop(tmp_path, monkeypatch):
+    import json
+    from app import registry
+    (tmp_path / "labels.json").write_text(json.dumps(["banana___sigatoka", "not_leaf___not_leaf"]))
+    monkeypatch.setenv("MODEL_DIR", str(tmp_path))
+    registry.reload()
+    try:
+        assert "banana" in registry.crops() and "not_leaf" not in registry.crops()
+    finally:
+        monkeypatch.delenv("MODEL_DIR"); registry.reload()
+
+
+def test_out_of_distribution_scan_is_not_saved(monkeypatch):
+    import io
+    from fastapi.testclient import TestClient
+    from app import main
+
+    class Fake:
+        mode = "trained"
+        def predict(self, img, crop, an):
+            return {"crop": "tomato", "disease": "late_blight", "confidence": 0.79, "ood": True, "not_leaf": True,
+                    "ood_score": 0.2, "probs": {"tomato___late_blight": 0.79}, "heat": an["lesion_mask"].astype(float)}
+    monkeypatch.setattr(main, "get_predictor", lambda: Fake())
+    buf = io.BytesIO(); scene((140, 95, 55), spot=True).save(buf, "PNG")
+    c = TestClient(main.app)
+    before = len(c.get("/api/history").json()["scans"])
+    r = c.post("/api/predict", files={"file": ("k.png", buf.getvalue(), "image/png")}, data={"crop": "auto"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["ood"] and body["not_leaf"] and body["saved"] is False and body["id"] is None
+    assert len(c.get("/api/history").json()["scans"]) == before

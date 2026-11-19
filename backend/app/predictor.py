@@ -10,6 +10,7 @@ from . import registry, vision
 
 MODEL_DIR = Path(os.environ.get("MODEL_DIR", Path(__file__).resolve().parents[2] / "models"))
 OOD_MAXPROB = float(os.environ.get("OOD_MAXPROB", "0.40"))   # top probability below this = "not something the model knows"
+REJECT_CROP = "not_leaf"   # optional training class of non-leaf photos (label "not_leaf___not_leaf"); never shown as a crop
 
 
 class DemoPredictor:
@@ -76,7 +77,7 @@ class TorchPredictor:
                 h1.remove(); h2.remove()
                 r = DemoPredictor().predict(img, crop, analysis); r["fallback_demo"] = True; return r
         else:
-            idxs = list(range(len(self.labels)))
+            idxs = [i for i, l in enumerate(self.labels) if not l.startswith(REJECT_CROP + "___")]
         sub = logits[idxs]
         probs_t = torch.softmax(sub, 0)
         j = int(probs_t.argmax())
@@ -93,8 +94,10 @@ class TorchPredictor:
         # Out-of-distribution check: the baseline of Hendrycks & Gimpel (2017) flags an input when the model's top
         # probability over ALL classes is low. The threshold is a setting; tune it on non-leaf and unseen-crop photos.
         out["ood_score"] = round(1 - float(everything[best_all]), 3)
-        out["ood"] = float(everything[best_all]) < OOD_MAXPROB
-        if crop:  # does the model think this is a different crop altogether?
+        rejected = self.labels[best_all].startswith(REJECT_CROP + "___")
+        out["ood"] = rejected or float(everything[best_all]) < OOD_MAXPROB
+        out["not_leaf"] = rejected
+        if crop and not rejected:  # does the model think this is a different crop altogether?
             other = self.labels[best_all].split("___", 1)[0]
             if other != crop and float(everything[best_all]) >= 0.6:
                 out["detected_crop"] = other
