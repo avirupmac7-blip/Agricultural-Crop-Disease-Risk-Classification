@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { predict } from "../api.js";
 import { pick, SPEECH } from "../i18n.js";
 import { CropIcon, Icon } from "./Icons.jsx";
+import FieldConditions from "./FieldConditions.jsx";
 import HealthGrade from "./HealthGrade.jsx";
 import Gauge from "./Gauge.jsx";
 
@@ -31,6 +32,9 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
   const [stage, setStage] = useState("vegetative");
   const [field, setField] = useState("");
   const [coords, setCoords] = useState(null);
+  const [soilMoisture, setSoilMoisture] = useState("");
+  const [soilPh, setSoilPh] = useState("");
+  const [soilType, setSoilType] = useState("");
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -68,6 +72,9 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
     const fd = new FormData();
     fd.append("file", file); if (crop !== "auto") fd.append("crop", crop); fd.append("stage", stage); fd.append("field", field); fd.append("lang", lang);
     if (coords) { fd.append("lat", coords.lat); fd.append("lon", coords.lon); }
+    if (soilMoisture) fd.append("soil_moisture", soilMoisture);
+    if (soilPh !== "") fd.append("soil_ph", soilPh);
+    if (soilType) fd.append("soil_type", soilType);
     try {
       const r = await predict(fd); setRes(r); onResult?.(r);
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -148,6 +155,27 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
               <Icon name={coords ? "check" : "pin"} size={18} />{coords ? t.located : t.location}
             </button>
           </div>
+
+          <details className="soil-inputs">
+            <summary>{t.fcTitle} <small>({t.fcOptional})</small></summary>
+            <div className="row">
+              <label className="field">{t.soilMoisture}
+                <select value={soilMoisture} onChange={(e) => setSoilMoisture(e.target.value)}>
+                  <option value="">{t.notSet}</option>
+                  {["dry", "moist", "waterlogged"].map((k) => <option key={k} value={k}>{t[k]}</option>)}
+                </select>
+              </label>
+              <label className="field">{t.soilPh}
+                <input type="number" inputMode="decimal" step="0.1" min="3" max="11" value={soilPh} onChange={(e) => setSoilPh(e.target.value)} placeholder="6.5" />
+              </label>
+              <label className="field">{t.soilType}
+                <select value={soilType} onChange={(e) => setSoilType(e.target.value)}>
+                  <option value="">{t.notSet}</option>
+                  {["sandy", "sandy_loam", "loam", "clay_loam", "clay"].map((k) => <option key={k} value={k}>{t[k]}</option>)}
+                </select>
+              </label>
+            </div>
+          </details>
         </div>
 
         <div className="scan-shot">
@@ -174,7 +202,8 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
       {res && (
         <section className="result" ref={resultRef} aria-live="polite">
           {res.demo_mode && <p className="note warn">{t.demo}</p>}
-          {res.low_confidence && <p className="note warn">{t.lowconf}</p>}
+          {res.ood && <p className="note warn">{t.ood}</p>}
+          {res.low_confidence && !res.ood && <p className="note warn">{t.lowconf}</p>}
           {res.detected_crop && meta.crops[res.detected_crop] && (
             <p className="note warn">{t.mismatch.replace("{crop}", pick(meta.crops[res.detected_crop].name, lang))}</p>
           )}
@@ -196,6 +225,8 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
 
             <Compare before={preview} after={`data:image/png;base64,${res.heatmap_png_b64}`} t={t} />
           </div>
+
+          <FieldConditions res={res} meta={meta} lang={lang} t={t} />
 
           <div className="advice">
             <div>

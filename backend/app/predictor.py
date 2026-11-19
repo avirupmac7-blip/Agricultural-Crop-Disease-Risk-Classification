@@ -9,6 +9,7 @@ from PIL import Image
 from . import registry, vision
 
 MODEL_DIR = Path(os.environ.get("MODEL_DIR", Path(__file__).resolve().parents[2] / "models"))
+OOD_MAXPROB = float(os.environ.get("OOD_MAXPROB", "0.40"))   # top probability below this = "not something the model knows"
 
 
 class DemoPredictor:
@@ -89,6 +90,10 @@ class TorchPredictor:
         probs = {l: float(p) for l, p in zip(labels, probs_t.detach().numpy())}
         best_crop, best_dis = labels[j].split("___", 1)
         out = {"crop": best_crop, "disease": best_dis, "confidence": float(probs_t[j]), "probs": probs, "heat": cam}
+        # Out-of-distribution check: the baseline of Hendrycks & Gimpel (2017) flags an input when the model's top
+        # probability over ALL classes is low. The threshold is a setting; tune it on non-leaf and unseen-crop photos.
+        out["ood_score"] = round(1 - float(everything[best_all]), 3)
+        out["ood"] = float(everything[best_all]) < OOD_MAXPROB
         if crop:  # does the model think this is a different crop altogether?
             other = self.labels[best_all].split("___", 1)[0]
             if other != crop and float(everything[best_all]) >= 0.6:

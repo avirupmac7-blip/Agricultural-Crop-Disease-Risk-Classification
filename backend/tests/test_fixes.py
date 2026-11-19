@@ -60,3 +60,44 @@ def test_health_grades_and_bengali():
     d = registry.disease("tomato", "late_blight")
     assert d["name"]["bn"] and d["advice"]["bn"]
     assert "ধসা" in chatbot.reply("টমেটো নাবি ধসা রোগ", "bn")
+
+
+def test_weather_parse_and_notes():
+    from app import weather, field_conditions as fc
+    raw = {"current": {"temperature_2m": 16.4, "relative_humidity_2m": 93, "wind_speed_10m": 22.0},
+           "daily": {"precipitation_sum": [1, 2, 0.5, 0, 3, None, 1.5]}}
+    wx = weather.parse(raw)
+    assert wx["rain_past3_mm"] == 3.5 and wx["rain_next3_mm"] == 4.5 and wx["humidity"] == 93
+    codes = [n["code"] for n in fc.weather_notes("tomato", "late_blight", wx)]
+    assert codes == ["wx_summary", "cond_temp_in", "cond_rh_in", "cond_wet", "cond_wind"]
+    assert fc.weather_notes("wheat", "leaf_rust", wx)[0]["code"] == "wx_summary"
+    assert fc.weather_notes("tomato", "late_blight", None) == []
+    assert weather.parse({}) is None
+
+
+def test_soil_notes_use_sourced_ranges_only():
+    from app import field_conditions as fc
+    assert [n["code"] for n in fc.soil_notes("tomato", "waterlogged", 5.8, "clay")] == ["soil_ph_low", "soil_type_other", "soil_wet_bad"]
+    assert [n["code"] for n in fc.soil_notes("rice", "waterlogged", 6.0, "clay")] == ["soil_ph_in", "soil_type_best", "soil_wet_rice"]
+    assert fc.soil_notes("potato", None, 6.0, None)[0]["code"] == "soil_ph_none"   # no single sourced range
+    assert fc.soil_notes("wheat", "dry", None, None)[0]["code"] == "soil_no_data"
+    assert fc.soil_notes("wheat", None, None, None) == []
+
+
+def test_predict_returns_conditions_and_validates_soil(monkeypatch):
+    import io
+    from fastapi.testclient import TestClient
+    from PIL import Image
+    from app import main, weather
+    monkeypatch.setattr(weather, "fetch", lambda lat, lon, timeout=4.0: {"temp_c": 20.0, "humidity": 80, "wind_kmh": 5.0,
+                                                                         "rain_past3_mm": 0.0, "rain_next3_mm": 0.0})
+    buf = io.BytesIO(); im = Image.new("RGB", (200, 200), (70, 140, 60)); im.save(buf, "PNG")
+    c = TestClient(main.app)
+    r = c.post("/api/predict", files={"file": ("l.png", buf.getvalue(), "image/png")},
+               data={"crop": "tomato", "lat": "12.9", "lon": "77.6", "soil_ph": "6.0", "soil_moisture": "waterlogged"})
+    if r.status_code == 200:   # a flat green image may be rejected as "no leaf"; only check the body when accepted
+        cond = r.json()["conditions"]
+        assert cond["weather"]["humidity"] == 80 and any(n["code"] == "soil_ph_low" for n in cond["soil_notes"])
+        assert r.json()["ood"] is False
+    bad = c.post("/api/predict", files={"file": ("l.png", buf.getvalue(), "image/png")}, data={"crop": "tomato", "soil_ph": "15"})
+    assert bad.status_code == 400

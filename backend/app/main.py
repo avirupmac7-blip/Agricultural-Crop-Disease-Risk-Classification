@@ -2,10 +2,11 @@ from functools import lru_cache
 from pathlib import Path
 import yaml
 import time
+from starlette.concurrency import run_in_threadpool
 from fastapi import FastAPI, File, Form, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from . import registry, vision, risk, db, chatbot
+from . import registry, vision, risk, db, chatbot, weather, field_conditions
 from .predictor import get_predictor
 
 app = FastAPI(title="Crop Disease Risk Classification API")
@@ -55,7 +56,15 @@ def get_crops():
 @app.post("/api/predict")
 async def predict(file: UploadFile = File(...), crop: str | None = Form(None), stage: str | None = Form(None),
                   field: str = Form(""), lat: float | None = Form(None), lon: float | None = Form(None),
-                  lang: str = Form("en")):
+                  lang: str = Form("en"), soil_moisture: str | None = Form(None),
+                  soil_ph: float | None = Form(None), soil_type: str | None = Form(None)):
+    soil_moisture, soil_type = soil_moisture or None, soil_type or None
+    if soil_moisture and soil_moisture not in field_conditions.SOIL_MOISTURE:
+        raise HTTPException(400, f"Unknown soil moisture. Choose from {field_conditions.SOIL_MOISTURE}")
+    if soil_type and soil_type not in field_conditions.SOIL_TYPES:
+        raise HTTPException(400, f"Unknown soil type. Choose from {field_conditions.SOIL_TYPES}")
+    if soil_ph is not None and not 3.0 <= soil_ph <= 11.0:
+        raise HTTPException(400, "Soil pH should be between 3 and 11")
     if crop in ("", "auto"):
         crop = None
     crop_given = crop is not None
@@ -85,6 +94,11 @@ async def predict(file: UploadFile = File(...), crop: str | None = Form(None), s
     scan_id = db.add_scan(ts=time.time(), field=field.strip(), crop=crop, stage=stage, disease=disease_key,
                           confidence=res["confidence"], severity=sev, risk_score=r["score"], risk_level=r["level"],
                           lat=lat, lon=lon, demo=int(pred.mode == "demo" or bool(res.get("fallback_demo"))))
+    wx = await run_in_threadpool(weather.fetch, lat, lon) if lat is not None and lon is not None else None
+    conditions = {"weather": wx,
+                  "weather_notes": field_conditions.weather_notes(crop, disease_key, wx),
+                  "soil_notes": field_conditions.soil_notes(crop, soil_moisture, soil_ph, soil_type),
+                  "weather_requested": lat is not None and lon is not None}
     top = sorted(res["probs"].items(), key=lambda kv: -kv[1])[:3]
     top3 = []
     for k, v in top:
@@ -95,6 +109,8 @@ async def predict(file: UploadFile = File(...), crop: str | None = Form(None), s
         "disease": disease_key, "disease_name": d["name"], "advice": d["advice"],
         "confidence": round(res["confidence"], 3),
         "low_confidence": res["confidence"] < 0.5,
+        "ood": bool(res.get("ood", False)), "ood_score": res.get("ood_score"),
+        "conditions": conditions,
         "top3": top3, "crop_name": registry.crops()[crop]["name"], "auto_detected": res.get("crop") is not None and not crop_given,
         "detected_crop": res.get("detected_crop"),
         "severity": {"fraction": round(sev, 3), "label": vision.severity_label(sev)},

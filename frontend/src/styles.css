@@ -289,3 +289,14 @@ legend, .field { font-size: var(--step--1); font-weight: 600; color: var(--soil-
 .guide-card .sourced ul { list-style: disc; }
 .guide-card a, .guide-sources a { color: var(--leaf); text-underline-offset: 2px; }
 .guide-card a:hover, .guide-sources a:hover { color: var(--soil); }
+
+/* field conditions */
+.soil-inputs { margin-top: 12px; }
+.soil-inputs summary { cursor: pointer; font-weight: 600; color: var(--leaf); }
+.soil-inputs summary small { font-weight: 400; color: var(--soil-soft); }
+.soil-inputs .row { margin-top: 10px; flex-wrap: wrap; }
+.conditions { margin: 18px 0 4px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.conditions h3 { margin: 0 0 8px; }
+.conditions ul { margin: 0; padding-left: 18px; line-height: 1.55; max-width: 72ch; }
+.conditions li { margin-bottom: 6px; }
+.conditions a { color: var(--leaf); font-size: .85rem; }

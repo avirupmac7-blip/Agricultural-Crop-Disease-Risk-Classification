@@ -1,0 +1,43 @@
+# Weather and soil conditions, each with the page it comes from. Nothing here changes the risk score;
+# it is shown next to the result as context. Add or edit entries as more sources are read.
+# Values are only filled in where the source states them.
+
+disease_weather:
+  tomato/early_blight:
+    temp_c: [24, 29]
+    wet: true
+    source: {title: "TNAU Agritech: Early blight of tomato", url: "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_2.html"}
+  tomato/late_blight:
+    temp_c: [15, 18]
+    humidity_min: 90
+    wet: true
+    wind: true
+    source: {title: "ICAR-IIHR: Late blight of tomato (Indian Horticulture)", url: "https://epubs.icar.org.in/index.php/IndHort/article/download/164935/64599/508183"}
+  potato/late_blight:
+    wet: true
+    source: {title: "ICAR-IARI: Integrated disease management of potato (Indian Farming)", url: "https://epubs.icar.org.in/index.php/IndFarm/article/download/93538/37679/240598"}
+  rice/leaf_blast:
+    wet: true
+    source: {title: "TNAU Agritech: Rice blast", url: "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_1.html"}
+  rice/bacterial_leaf_blight:
+    temp_c: [25, 30]
+    wet: true
+    wind: true
+    source: {title: "TNAU Agritech: Rice bacterial leaf blight", url: "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_3.html"}
+
+# ph: [low, high] range given by the source. best_types: soil textures the source calls best.
+# drainage: "well" = the source asks for well-drained soil, "submerged" = the crop grows in standing water.
+crop_soil:
+  tomato:
+    ph: [6.5, 7.5]
+    best_types: [sandy_loam, loam]
+    drainage: well
+    source: {title: "TNAU Agritech: Tomato soil", url: "https://agritech.tnau.ac.in/horticulture/horti_vegetables_tomato_Soil.html"}
+  potato:
+    drainage: well
+    source: {title: "TNAU Agritech: Potato", url: "https://agritech.tnau.ac.in/horticulture/horti_vegetables_potato.html"}
+  rice:
+    ph: [5.5, 6.5]
+    best_types: [clay, clay_loam]
+    drainage: submerged
+    source: {title: "TNAU Agritech Expert System: Paddy, soil condition", url: "https://agritech.tnau.ac.in/expert_system/paddy/cultivationpractices1.html"}
