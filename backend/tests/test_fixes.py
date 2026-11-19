@@ -49,3 +49,14 @@ def test_guide_has_sourced_text():
     d = TestClient(app).get("/api/guide").json()
     g = d["crops"]["potato"]["diseases"]["late_blight"]["guide"]
     assert g["url"].startswith("https://") and g["management"]
+
+
+def test_health_grades_and_bengali():
+    from app import risk, registry, chatbot
+    assert [risk.grade(h) for h in (95, 80, 79, 60, 59, 40, 39, 20, 19, 0)] == [
+        "good", "good", "satisfactory", "satisfactory", "average", "average", "bad", "bad", "worst", "worst"]
+    r = risk.score("tomato", "late_blight", 0.6, 0.9, "flowering")
+    assert r["health"] == round((1 - r["score"]) * 100) and r["grade"] in ("bad", "worst")
+    d = registry.disease("tomato", "late_blight")
+    assert d["name"]["bn"] and d["advice"]["bn"]
+    assert "ধসা" in chatbot.reply("টমেটো নাবি ধসা রোগ", "bn")

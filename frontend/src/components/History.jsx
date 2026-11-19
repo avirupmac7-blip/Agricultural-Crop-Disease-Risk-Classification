@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getHistory } from "../api.js";
-import { pick } from "../i18n.js";
+import { pick, gradeOf } from "../i18n.js";
 
 function Trend({ scans }) {
   const pts = [...scans].reverse();
@@ -58,7 +58,10 @@ export default function History({ meta, lang, t }) {
               <li key={s.id}>
                 <time>{new Date(s.ts * 1000).toLocaleDateString(lang === "en" ? "en-IN" : `${lang}-IN`, { day: "numeric", month: "short" })}</time>
                 <span className="log-main"><b>{dname(s)}</b><small>{cname(s)}{s.field ? `, ${s.field}` : ""}</small></span>
-                <span className={`pill ${s.risk_level}`}>{t[s.risk_level]} {Math.round(s.risk_score * 100)}</span>
+                <span className="pills">
+                  <span className={`pill ${s.risk_level}`}>{t.risk} {Math.round(s.risk_score * 100)}</span>
+                  <span className={`pill grade-${gradeOf(100 - Math.round(s.risk_score * 100))}`}>{t[gradeOf(100 - Math.round(s.risk_score * 100))]}</span>
+                </span>
               </li>
             ))}
           </ul>

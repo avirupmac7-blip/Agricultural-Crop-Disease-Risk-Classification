@@ -7,7 +7,7 @@ stages: [seedling, vegetative, flowering, maturity]
 
 crops:
   tomato:
-    name: {en: Tomato, hi: टमाटर, kn: ಟೊಮೆಟೊ}
+    name: {en: Tomato, hi: टमाटर, kn: ಟೊಮೆಟೊ, bn: টমেটো}
     sources:
       - {title: "TNAU Agritech: tomato diseases", url: "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_veg_tomato.html"}
       - {title: "ICAR-IIHR: tomato late blight (Indian Horticulture)", url: "https://epubs.icar.org.in/index.php/IndHort/article/download/164935/64599/508183"}
@@ -15,145 +15,161 @@ crops:
     diseases:
       healthy:
         base_risk: 0.05
-        name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ}
+        name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ, bn: সুস্থ}
         advice:
           en: Leaf looks healthy. Keep scouting weekly and avoid overhead watering.
           hi: पत्ती स्वस्थ दिख रही है। साप्ताहिक निरीक्षण करें और ऊपर से सिंचाई से बचें।
           kn: ಎಲೆ ಆರೋಗ್ಯಕರವಾಗಿದೆ. ವಾರಕ್ಕೊಮ್ಮೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮೇಲಿನಿಂದ ನೀರುಣಿಸುವುದನ್ನು ತಪ್ಪಿಸಿ.
+          bn: পাতা সুস্থ দেখাচ্ছে। প্রতি সপ্তাহে পরীক্ষা করুন এবং উপর থেকে জল দেওয়া এড়িয়ে চলুন।
       early_blight:
         base_risk: 0.55
         peak_stages: [vegetative, flowering]
-        name: {en: Early Blight, hi: अगेती झुलसा, kn: ಆರಂಭಿಕ ಅಂಗಮಾರಿ}
+        name: {en: Early Blight, hi: अगेती झुलसा, kn: ಆರಂಭಿಕ ಅಂಗಮಾರಿ, bn: আগাম ধসা রোগ}
         advice:
           en: Remove infected lower leaves, rotate crops, and spray mancozeb or copper fungicide as per label.
           hi: संक्रमित निचली पत्तियाँ हटाएँ, फसल चक्र अपनाएँ और लेबल के अनुसार मैंकोज़ेब या कॉपर फफूंदनाशक छिड़कें।
           kn: ಸೋಂಕಿತ ಕೆಳ ಎಲೆಗಳನ್ನು ತೆಗೆಯಿರಿ, ಬೆಳೆ ಪರಿವರ್ತನೆ ಮಾಡಿ ಮತ್ತು ಲೇಬಲ್ ಪ್ರಕಾರ ಮ್ಯಾಂಕೋಜೆಬ್ ಅಥವಾ ತಾಮ್ರದ ಶಿಲೀಂಧ್ರನಾಶಕ ಸಿಂಪಡಿಸಿ.
+          bn: আক্রান্ত নিচের পাতা সরান, ফসল পর্যায়ক্রমে বদলে চাষ করুন এবং লেবেল অনুযায়ী ম্যানকোজেব বা তামা-ভিত্তিক ছত্রাকনাশক স্প্রে করুন।
       late_blight:
         base_risk: 0.9
         peak_stages: [vegetative, flowering, maturity]
-        name: {en: Late Blight, hi: पछेती झुलसा, kn: ತಡವಾದ ಅಂಗಮಾರಿ}
+        name: {en: Late Blight, hi: पछेती झुलसा, kn: ತಡವಾದ ಅಂಗಮಾರಿ, bn: নাবি ধসা রোগ}
         advice:
           en: Spreads very fast in cool, wet weather. Remove and destroy infected plants and spray a systemic fungicide immediately.
           hi: ठंडे, नम मौसम में बहुत तेज़ फैलता है। संक्रमित पौधे नष्ट करें और तुरंत सिस्टमिक फफूंदनाशक छिड़कें।
           kn: ತಂಪಾದ, ತೇವ ಹವಾಮಾನದಲ್ಲಿ ವೇಗವಾಗಿ ಹರಡುತ್ತದೆ. ಸೋಂಕಿತ ಸಸ್ಯಗಳನ್ನು ನಾಶಪಡಿಸಿ ಮತ್ತು ತಕ್ಷಣ ವ್ಯವಸ್ಥಿತ ಶಿಲೀಂಧ್ರನಾಶಕ ಸಿಂಪಡಿಸಿ.
+          bn: ঠান্ডা ও ভেজা আবহাওয়ায় খুব দ্রুত ছড়ায়। আক্রান্ত গাছ তুলে নষ্ট করুন এবং অবিলম্বে সিস্টেমিক ছত্রাকনাশক স্প্রে করুন।
       leaf_mold:
         base_risk: 0.5
         peak_stages: [flowering, maturity]
-        name: {en: Leaf Mold, hi: पर्ण फफूंद, kn: ಎಲೆ ಅಚ್ಚು}
+        name: {en: Leaf Mold, hi: पर्ण फफूंद, kn: ಎಲೆ ಅಚ್ಚು, bn: পাতার ছাতা রোগ}
         advice:
           en: Improve ventilation, reduce humidity, and use a recommended fungicide if it spreads.
           hi: हवा का संचार बढ़ाएँ, नमी कम करें और फैलने पर अनुशंसित फफूंदनाशक का प्रयोग करें।
           kn: ಗಾಳಿಯಾಡುವಿಕೆ ಹೆಚ್ಚಿಸಿ, ತೇವಾಂಶ ಕಡಿಮೆ ಮಾಡಿ ಮತ್ತು ಹರಡಿದರೆ ಶಿಫಾರಸು ಮಾಡಿದ ಶಿಲೀಂಧ್ರನಾಶಕ ಬಳಸಿ.
+          bn: বাতাস চলাচল বাড়ান, আর্দ্রতা কমান এবং ছড়িয়ে পড়লে অনুমোদিত ছত্রাকনাশক ব্যবহার করুন।
       bacterial_spot:
         base_risk: 0.65
         peak_stages: [seedling, vegetative, flowering]
-        name: {en: Bacterial Spot, hi: जीवाणु धब्बा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಚುಕ್ಕೆ}
+        name: {en: Bacterial Spot, hi: जीवाणु धब्बा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಚುಕ್ಕೆ, bn: ব্যাকটেরিয়াজনিত দাগ}
         advice:
           en: Use disease-free seed, avoid working in wet fields, and apply copper-based bactericide.
           hi: रोगमुक्त बीज लें, गीले खेत में काम न करें और कॉपर आधारित जीवाणुनाशक लगाएँ।
           kn: ರೋಗಮುಕ್ತ ಬೀಜ ಬಳಸಿ, ಒದ್ದೆ ಹೊಲದಲ್ಲಿ ಕೆಲಸ ಮಾಡುವುದನ್ನು ತಪ್ಪಿಸಿ ಮತ್ತು ತಾಮ್ರ ಆಧಾರಿತ ಬ್ಯಾಕ್ಟೀರಿಯಾನಾಶಕ ಹಾಕಿ.
+          bn: রোগমুক্ত বীজ ব্যবহার করুন, ভেজা জমিতে কাজ এড়িয়ে চলুন এবং তামা-ভিত্তিক ব্যাকটেরিয়ানাশক দিন।
 
   potato:
-    name: {en: Potato, hi: आलू, kn: ಆಲೂಗಡ್ಡೆ}
+    name: {en: Potato, hi: आलू, kn: ಆಲೂಗಡ್ಡೆ, bn: আলু}
     sources:
       - {title: "ICAR-CPRI: diseases and pests of potato", url: "https://cpri.icar.gov.in/AddLink/getIMG/6065"}
       - {title: "ICAR-IARI: integrated disease management of potato (Indian Farming)", url: "https://epubs.icar.org.in/index.php/IndFarm/article/download/93538/37679/240598"}
     diseases:
       healthy:
         base_risk: 0.05
-        name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ}
+        name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ, bn: সুস্থ}
         advice:
           en: Leaf looks healthy. Keep monitoring, especially after rain.
           hi: पत्ती स्वस्थ दिख रही है। खासकर बारिश के बाद निगरानी रखें।
           kn: ಎಲೆ ಆರೋಗ್ಯಕರವಾಗಿದೆ. ವಿಶೇಷವಾಗಿ ಮಳೆಯ ನಂತರ ಗಮನಿಸುತ್ತಿರಿ.
+          bn: পাতা সুস্থ দেখাচ্ছে। বিশেষ করে বৃষ্টির পরে নজর রাখুন।
       early_blight:
         base_risk: 0.55
         peak_stages: [vegetative, flowering]
-        name: {en: Early Blight, hi: अगेती झुलसा, kn: ಆರಂಭಿಕ ಅಂಗಮಾರಿ}
+        name: {en: Early Blight, hi: अगेती झुलसा, kn: ಆರಂಭಿಕ ಅಂಗಮಾರಿ, bn: আগাম ধসা রোগ}
         advice:
           en: Remove affected leaves, keep plants well fed, and spray mancozeb as per label.
           hi: प्रभावित पत्तियाँ हटाएँ, पौधों को पर्याप्त पोषण दें और लेबल के अनुसार मैंकोज़ेब छिड़कें।
           kn: ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆಯಿರಿ, ಸಸ್ಯಗಳಿಗೆ ಸಾಕಷ್ಟು ಪೋಷಣೆ ನೀಡಿ ಮತ್ತು ಲೇಬಲ್ ಪ್ರಕಾರ ಮ್ಯಾಂಕೋಜೆಬ್ ಸಿಂಪಡಿಸಿ.
+          bn: আক্রান্ত পাতা সরান, গাছে ঠিকমতো সার দিন এবং লেবেল অনুযায়ী ম্যানকোজেব স্প্রে করুন।
       late_blight:
         base_risk: 0.95
         peak_stages: [vegetative, flowering, maturity]
-        name: {en: Late Blight, hi: पछेती झुलसा, kn: ತಡವಾದ ಅಂಗಮಾರಿ}
+        name: {en: Late Blight, hi: पछेती झुलसा, kn: ತಡವಾದ ಅಂಗಮಾರಿ, bn: নাবি ধসা রোগ}
         advice:
           en: Highly destructive. Destroy infected plants, spray a systemic fungicide at once, and warn neighbouring farms.
           hi: बहुत विनाशकारी। संक्रमित पौधे नष्ट करें, तुरंत सिस्टमिक फफूंदनाशक छिड़कें और पड़ोसी किसानों को सचेत करें।
           kn: ಅತ್ಯಂತ ವಿನಾಶಕಾರಿ. ಸೋಂಕಿತ ಸಸ್ಯಗಳನ್ನು ನಾಶಮಾಡಿ, ತಕ್ಷಣ ವ್ಯವಸ್ಥಿತ ಶಿಲೀಂಧ್ರನಾಶಕ ಸಿಂಪಡಿಸಿ ಮತ್ತು ಅಕ್ಕಪಕ್ಕದ ರೈತರಿಗೆ ಎಚ್ಚರಿಸಿ.
+          bn: অত্যন্ত ক্ষতিকর। আক্রান্ত গাছ নষ্ট করুন, এখনই সিস্টেমিক ছত্রাকনাশক স্প্রে করুন এবং পাশের জমির চাষিদের সতর্ক করুন।
 
   rice:
-    name: {en: Rice, hi: चावल, kn: ಅಕ್ಕಿ (ಭತ್ತ)}
+    name: {en: Rice, hi: चावल, kn: ಅಕ್ಕಿ (ಭತ್ತ), bn: ধান}
     sources:
       - {title: "TNAU Agritech: rice diseases", url: "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_cereals_rice_main.html"}
       - {title: "FAO: rice integrated crop and pest management", url: "https://nutritionconnect.org/resource-center/rice-integrated-crop-and-pest-management"}
     diseases:
       healthy:
         base_risk: 0.05
-        name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ}
+        name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ, bn: সুস্থ}
         advice:
           en: Leaf looks healthy. Maintain balanced nitrogen and monitor regularly.
           hi: पत्ती स्वस्थ दिख रही है। संतुलित नाइट्रोजन रखें और नियमित निगरानी करें।
           kn: ಎಲೆ ಆರೋಗ್ಯಕರವಾಗಿದೆ. ಸಮತೋಲಿತ ಸಾರಜನಕ ನೀಡಿ ಮತ್ತು ನಿಯಮಿತವಾಗಿ ಗಮನಿಸಿ.
+          bn: পাতা সুস্থ দেখাচ্ছে। নাইট্রোজেনের ভারসাম্য রাখুন এবং নিয়মিত নজর রাখুন।
       brown_spot:
         base_risk: 0.5
         peak_stages: [vegetative, flowering]
-        name: {en: Brown Spot, hi: भूरा धब्बा, kn: ಕಂದು ಚುಕ್ಕೆ}
+        name: {en: Brown Spot, hi: भूरा धब्बा, kn: ಕಂದು ಚುಕ್ಕೆ, bn: বাদামি দাগ রোগ}
         advice:
           en: Usually linked to poor soil nutrition. Correct fertiliser balance and use a recommended fungicide if severe.
           hi: प्रायः मिट्टी में पोषण की कमी से जुड़ा है। उर्वरक संतुलन सुधारें और गंभीर होने पर अनुशंसित फफूंदनाशक लगाएँ।
           kn: ಸಾಮಾನ್ಯವಾಗಿ ಮಣ್ಣಿನ ಪೋಷಕಾಂಶ ಕೊರತೆಯಿಂದ ಬರುತ್ತದೆ. ಗೊಬ್ಬರ ಸಮತೋಲನ ಸರಿಪಡಿಸಿ ಮತ್ತು ತೀವ್ರವಾದರೆ ಶಿಫಾರಸು ಮಾಡಿದ ಶಿಲೀಂಧ್ರನಾಶಕ ಬಳಸಿ.
+          bn: সাধারণত মাটিতে পুষ্টির অভাবের সঙ্গে যুক্ত। সারের ভারসাম্য ঠিক করুন এবং গুরুতর হলে অনুমোদিত ছত্রাকনাশক ব্যবহার করুন।
       leaf_blast:
         base_risk: 0.85
         peak_stages: [seedling, vegetative, flowering]
-        name: {en: Leaf Blast, hi: झुलसा रोग (ब्लास्ट), kn: ಬೆಂಕಿ ರೋಗ (ಬ್ಲಾಸ್ಟ್)}
+        name: {en: Leaf Blast, hi: झुलसा रोग (ब्लास्ट), kn: ಬೆಂಕಿ ರೋಗ (ಬ್ಲಾಸ್ಟ್), bn: পাতার ব্লাস্ট রোগ}
         advice:
           en: Avoid excess nitrogen, drain excess water, and spray tricyclazole as per label at first signs.
           hi: अधिक नाइट्रोजन से बचें, अतिरिक्त पानी निकालें और शुरुआती लक्षणों पर लेबल के अनुसार ट्राईसाइक्लाज़ोल छिड़कें।
           kn: ಹೆಚ್ಚು ಸಾರಜನಕ ತಪ್ಪಿಸಿ, ಹೆಚ್ಚುವರಿ ನೀರು ಹರಿಸಿ ಮತ್ತು ಆರಂಭಿಕ ಲಕ್ಷಣಗಳಲ್ಲಿ ಲೇಬಲ್ ಪ್ರಕಾರ ಟ್ರೈಸೈಕ್ಲಜೋಲ್ ಸಿಂಪಡಿಸಿ.
+          bn: বেশি নাইট্রোজেন দেবেন না, জমের জল বের করে দিন এবং প্রথম লক্ষণ দেখা দিলেই লেবেল অনুযায়ী ট্রাইসাইক্লাজোল স্প্রে করুন।
       bacterial_leaf_blight:
         base_risk: 0.8
         peak_stages: [vegetative, flowering]
-        name: {en: Bacterial Leaf Blight, hi: जीवाणु पर्ण झुलसा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಅಂಗಮಾರಿ}
+        name: {en: Bacterial Leaf Blight, hi: जीवाणु पर्ण झुलसा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಅಂಗಮಾರಿ, bn: ব্যাকটেরিয়াজনিত পাতা ঝলসা}
         advice:
           en: Use resistant varieties, avoid excess nitrogen, and drain the field. Avoid moving water from infected plots.
           hi: प्रतिरोधी किस्में उगाएँ, अधिक नाइट्रोजन से बचें और खेत का पानी निकालें। संक्रमित प्लॉट से पानी न बहाएँ।
           kn: ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬಳಸಿ, ಹೆಚ್ಚು ಸಾರಜನಕ ತಪ್ಪಿಸಿ ಮತ್ತು ಹೊಲದ ನೀರು ಹರಿಸಿ. ಸೋಂಕಿತ ಪ್ಲಾಟ್‌ನಿಂದ ನೀರು ಹರಿಯಲು ಬಿಡಬೇಡಿ.
+          bn: রোগ-প্রতিরোধী জাত লাগান, বেশি নাইট্রোজেন দেবেন না এবং জমির জল বের করে দিন। আক্রান্ত জমির জল অন্য জমিতে নেবেন না।
 
   wheat:
-    name: {en: Wheat, hi: गेहूँ, kn: ಗೋಧಿ}
+    name: {en: Wheat, hi: गेहूँ, kn: ಗೋಧಿ, bn: গম}
     sources:
       - {title: "ICAR journal: management of rust and spot blotch of wheat", url: "https://epubs.icar.org.in/index.php/JWR/article/download/159763/62948/494548"}
     diseases:
       healthy:
         base_risk: 0.05
-        name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ}
+        name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ, bn: সুস্থ}
         advice:
           en: Leaf looks healthy. Keep scouting, especially during humid spells.
           hi: पत्ती स्वस्थ दिख रही है। खासकर नमी वाले मौसम में निगरानी रखें।
           kn: ಎಲೆ ಆರೋಗ್ಯಕರವಾಗಿದೆ. ವಿಶೇಷವಾಗಿ ತೇವಯುಕ್ತ ಹವಾಮಾನದಲ್ಲಿ ಗಮನಿಸುತ್ತಿರಿ.
+          bn: পাতা সুস্থ দেখাচ্ছে। বিশেষ করে আর্দ্র আবহাওয়ায় পরীক্ষা চালিয়ে যান।
       leaf_rust:
         base_risk: 0.75
         peak_stages: [vegetative, flowering]
-        name: {en: Leaf Rust, hi: पत्ती रतुआ, kn: ಎಲೆ ತುಕ್ಕು ರೋಗ}
+        name: {en: Leaf Rust, hi: पत्ती रतुआ, kn: ಎಲೆ ತುಕ್ಕು ರೋಗ, bn: পাতার মরিচা রোগ}
         advice:
           en: Spray propiconazole or tebuconazole as per label and grow rust-resistant varieties next season.
           hi: लेबल के अनुसार प्रोपिकोनाज़ोल या टेबुकोनाज़ोल छिड़कें और अगले मौसम में रतुआ-प्रतिरोधी किस्में उगाएँ।
           kn: ಲೇಬಲ್ ಪ್ರಕಾರ ಪ್ರೊಪಿಕೊನಜೋಲ್ ಅಥವಾ ಟೆಬುಕೊನಜೋಲ್ ಸಿಂಪಡಿಸಿ ಮತ್ತು ಮುಂದಿನ ಋತುವಿನಲ್ಲಿ ತುಕ್ಕು ನಿರೋಧಕ ತಳಿ ಬೆಳೆಯಿರಿ.
+          bn: লেবেল অনুযায়ী প্রোপিকোনাজোল বা টেবুকোনাজোল স্প্রে করুন এবং আগামী মরসুমে মরিচা-প্রতিরোধী জাত লাগান।
       powdery_mildew:
         base_risk: 0.5
         peak_stages: [vegetative, flowering]
-        name: {en: Powdery Mildew, hi: चूर्णिल आसिता, kn: ಬೂದಿ ರೋಗ}
+        name: {en: Powdery Mildew, hi: चूर्णिल आसिता, kn: ಬೂದಿ ರೋಗ, bn: পাউডারি মিলডিউ}
         advice:
           en: Avoid dense sowing and excess nitrogen. Use sulphur-based or recommended fungicide if spreading.
           hi: घनी बुवाई और अधिक नाइट्रोजन से बचें। फैलने पर गंधक आधारित या अनुशंसित फफूंदनाशक का प्रयोग करें।
           kn: ದಟ್ಟ ಬಿತ್ತನೆ ಮತ್ತು ಹೆಚ್ಚು ಸಾರಜನಕ ತಪ್ಪಿಸಿ. ಹರಡಿದರೆ ಗಂಧಕ ಆಧಾರಿತ ಅಥವಾ ಶಿಫಾರಸು ಮಾಡಿದ ಶಿಲೀಂಧ್ರನಾಶಕ ಬಳಸಿ.
+          bn: ঘন করে বুনবেন না এবং বেশি নাইট্রোজেন দেবেন না। ছড়িয়ে পড়লে সালফার-ভিত্তিক বা অনুমোদিত ছত্রাকনাশক ব্যবহার করুন।
       septoria:
         base_risk: 0.6
         peak_stages: [vegetative, flowering]
-        name: {en: Septoria Leaf Blotch, hi: सेप्टोरिया पर्ण धब्बा, kn: ಸೆಪ್ಟೋರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ}
+        name: {en: Septoria Leaf Blotch, hi: सेप्टोरिया पर्ण धब्बा, kn: ಸೆಪ್ಟೋರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ, bn: সেপ্টোরিয়া পাতার দাগ}
         advice:
           en: Rotate crops, bury crop residue, and apply a recommended fungicide at flag-leaf stage if needed.
           hi: फसल चक्र अपनाएँ, फसल अवशेष दबाएँ और ज़रूरत हो तो ध्वज पत्ती अवस्था पर अनुशंसित फफूंदनाशक लगाएँ।
           kn: ಬೆಳೆ ಪರಿವರ್ತನೆ ಮಾಡಿ, ಬೆಳೆ ಅವಶೇಷ ಮಣ್ಣಿನಲ್ಲಿ ಹೂಳಿ ಮತ್ತು ಅಗತ್ಯವಿದ್ದರೆ ಧ್ವಜ ಎಲೆ ಹಂತದಲ್ಲಿ ಶಿಫಾರಸು ಮಾಡಿದ ಶಿಲೀಂಧ್ರನಾಶಕ ಹಾಕಿ.
+          bn: ফসল পর্যায়ক্রমে বদলান, ফসলের অবশিষ্টাংশ মাটিতে পুঁতে দিন এবং প্রয়োজনে ফ্ল্যাগ-লিফ পর্যায়ে অনুমোদিত ছত্রাকনাশক দিন.

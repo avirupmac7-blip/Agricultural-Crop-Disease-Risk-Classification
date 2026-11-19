@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { predict } from "../api.js";
 import { pick, SPEECH } from "../i18n.js";
 import { CropIcon, Icon } from "./Icons.jsx";
+import HealthGrade from "./HealthGrade.jsx";
 import Gauge from "./Gauge.jsx";
 
 function Compare({ before, after, t }) {
@@ -94,7 +95,7 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
     const voice = voices.find((v) => v.lang.toLowerCase().replace("_", "-") === want)
       || voices.find((v) => v.lang.toLowerCase().startsWith(lang));
     if (!voice && lang !== "en") return setVoiceErr(t.noVoice);   // no Hindi/Kannada voice installed
-    const text = `${pick(meta.crops[res.crop].name, lang)}. ${pick(res.disease_name, lang)}. ${t.risk}: ${t[res.risk.level]}. ${pick(res.advice, lang)}`;
+    const text = `${pick(meta.crops[res.crop].name, lang)}. ${pick(res.disease_name, lang)}. ${t.risk}: ${t[res.risk.level]}, ${res.risk.score * 100 | 0}/100. ${t.health}: ${res.risk.health}/100, ${t[res.risk.grade]}. ${pick(res.advice, lang)}`;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = SPEECH[lang];
     if (voice) u.voice = voice;
@@ -180,6 +181,7 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
           <div className="result-grid">
             <div className="verdict">
               <Gauge score={res.risk.score} level={res.risk.level} label={`${t.risk}: ${t[res.risk.level]}`} caption={t.of100} />
+              <HealthGrade health={res.risk.health} t={t} />
               <h2>{pick(res.disease_name, lang)}</h2>
               <p className="muted">{pick(meta.crops[res.crop].name, lang)}, {t.confidence.toLowerCase()} {Math.round(res.confidence * 100)}%</p>
 

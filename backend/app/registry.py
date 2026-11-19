@@ -11,7 +11,7 @@ import yaml
 HERE = Path(__file__).parent
 REGISTRY_PATH = HERE / "crops.yaml"
 LIBRARY_PATH = HERE / "library.yaml"
-LANGS = ("en", "hi", "kn")
+LANGS = ("en", "hi", "kn", "bn")
 
 
 def _model_dir() -> Path:

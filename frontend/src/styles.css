@@ -261,3 +261,25 @@ legend, .field { font-size: var(--step--1); font-weight: 600; color: var(--soil-
 .guide-card .sourced summary { cursor: pointer; font-weight: 600; color: var(--leaf); }
 .guide-card .sourced ul { padding-left: 18px; margin: 0 0 8px; line-height: 1.5; }
 .guide-card .fineprint { font-size: .8rem; color: var(--soil-soft); }
+
+/* five-step leaf health scale */
+:root { --g-good: #2f7d32; --g-sat: #7a9a2a; --g-avg: #d98a00; --g-bad: #c4541d; --g-worst: #8f1d12; }
+.health { margin: 14px 0 6px; max-width: 340px; }
+.health-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.health-head span { color: var(--soil-soft); font-size: var(--step--1); }
+.health-head b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.health-head small { font-size: .8rem; font-weight: 500; color: var(--soil-soft); margin-left: 2px; }
+.health-grade { font-style: normal; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #fff; }
+.health.good .health-grade { background: var(--g-good); } .health.satisfactory .health-grade { background: var(--g-sat); }
+.health.average .health-grade { background: var(--g-avg); color: var(--soil); } .health.bad .health-grade { background: var(--g-bad); } .health.worst .health-grade { background: var(--g-worst); }
+.health-scale { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 0; margin: 8px 0 6px; }
+.health-scale li { height: 8px; border-radius: 4px; opacity: .28; position: relative; }
+.health-scale li.on { opacity: 1; height: 12px; margin-top: -2px; }
+.health-scale li span { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); font-size: .68rem; white-space: nowrap; color: var(--soil-soft); display: none; }
+.health-scale li.on span { display: block; font-weight: 700; color: var(--soil); }
+.health-scale li[data-g="good"] { background: var(--g-good); } .health-scale li[data-g="satisfactory"] { background: var(--g-sat); }
+.health-scale li[data-g="average"] { background: var(--g-avg); } .health-scale li[data-g="bad"] { background: var(--g-bad); } .health-scale li[data-g="worst"] { background: var(--g-worst); }
+.health .fineprint { margin-top: 22px; font-size: .75rem; color: var(--soil-soft); }
+.pills { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pill.grade-good { background: var(--g-good); } .pill.grade-satisfactory { background: var(--g-sat); }
+.pill.grade-average { background: var(--g-avg); color: var(--soil); } .pill.grade-bad { background: var(--g-bad); } .pill.grade-worst { background: var(--g-worst); }

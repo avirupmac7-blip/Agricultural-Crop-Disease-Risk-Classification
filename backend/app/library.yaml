@@ -4,132 +4,138 @@
 # Hindi/Kannada text should be reviewed by a native speaker. Missing hi/kn falls back to English.
 
 crop_names:
-  tomato: {en: Tomato, hi: टमाटर, kn: ಟೊಮೆಟೊ}
-  potato: {en: Potato, hi: आलू, kn: ಆಲೂಗಡ್ಡೆ}
-  rice: {en: Rice, hi: चावल, kn: ಅಕ್ಕಿ (ಭತ್ತ)}
-  wheat: {en: Wheat, hi: गेहूँ, kn: ಗೋಧಿ}
-  maize: {en: Maize (corn), hi: मक्का, kn: ಮೆಕ್ಕೆಜೋಳ}
-  apple: {en: Apple, hi: सेब, kn: ಸೇಬು}
-  grape: {en: Grape, hi: अंगूर, kn: ದ್ರಾಕ್ಷಿ}
-  bell_pepper: {en: Bell pepper, hi: शिमला मिर्च, kn: ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ}
-  chilli: {en: Chilli, hi: मिर्च, kn: ಮೆಣಸಿನಕಾಯಿ}
-  cherry: {en: Cherry, hi: चेरी, kn: ಚೆರ್ರಿ}
-  peach: {en: Peach, hi: आड़ू, kn: ಪೀಚ್}
-  orange: {en: Orange, hi: संतरा, kn: ಕಿತ್ತಳೆ}
-  citrus: {en: Citrus, hi: नींबू वर्गीय, kn: ನಿಂಬೆ ಜಾತಿ}
-  lemon: {en: Lemon, hi: नींबू, kn: ನಿಂಬೆ}
-  strawberry: {en: Strawberry, hi: स्ट्रॉबेरी, kn: ಸ್ಟ್ರಾಬೆರಿ}
-  blueberry: {en: Blueberry, hi: ब्लूबेरी, kn: ಬ್ಲೂಬೆರಿ}
-  raspberry: {en: Raspberry, hi: रास्पबेरी, kn: ರಾಸ್ಪ್ಬೆರಿ}
-  soybean: {en: Soybean, hi: सोयाबीन, kn: ಸೋಯಾಬೀನ್}
-  squash: {en: Squash, hi: कद्दू वर्गीय, kn: ಕುಂಬಳ ಜಾತಿ}
-  sugarcane: {en: Sugarcane, hi: गन्ना, kn: ಕಬ್ಬು}
-  cotton: {en: Cotton, hi: कपास, kn: ಹತ್ತಿ}
-  mango: {en: Mango, hi: आम, kn: ಮಾವು}
-  banana: {en: Banana, hi: केला, kn: ಬಾಳೆ}
-  cassava: {en: Cassava, hi: कसावा, kn: ಮರಗೆಣಸು}
-  cashew: {en: Cashew, hi: काजू, kn: ಗೋಡಂಬಿ}
-  groundnut: {en: Groundnut, hi: मूँगफली, kn: ಶೇಂಗಾ}
-  coffee: {en: Coffee, hi: कॉफ़ी, kn: ಕಾಫಿ}
-  tea: {en: Tea, hi: चाय, kn: ಚಹಾ}
-  cucumber: {en: Cucumber, hi: खीरा, kn: ಸೌತೆಕಾಯಿ}
-  guava: {en: Guava, hi: अमरूद, kn: ಸೀಬೆ}
-  papaya: {en: Papaya, hi: पपीता, kn: ಪಪ್ಪಾಯಿ}
-  jackfruit: {en: Jackfruit, hi: कटहल, kn: ಹಲಸು}
-  pomegranate: {en: Pomegranate, hi: अनार, kn: ದಾಳಿಂಬೆ}
-  onion: {en: Onion, hi: प्याज़, kn: ಈರುಳ್ಳಿ}
-  brinjal: {en: Brinjal, hi: बैंगन, kn: ಬದನೆಕಾಯಿ}
-  okra: {en: Okra, hi: भिंडी, kn: ಬೆಂಡೆಕಾಯಿ}
-  coconut: {en: Coconut, hi: नारियल, kn: ತೆಂಗು}
-  bean: {en: Bean, hi: सेम, kn: ಹುರುಳಿಕಾಯಿ}
-  mustard: {en: Mustard, hi: सरसों, kn: ಸಾಸಿವೆ}
-  sunflower: {en: Sunflower, hi: सूरजमुखी, kn: ಸೂರ್ಯಕಾಂತಿ}
+  tomato: {en: Tomato, hi: टमाटर, kn: ಟೊಮೆಟೊ, bn: টমেটো}
+  potato: {en: Potato, hi: आलू, kn: ಆಲೂಗಡ್ಡೆ, bn: আলু}
+  rice: {en: Rice, hi: चावल, kn: ಅಕ್ಕಿ (ಭತ್ತ), bn: ধান}
+  wheat: {en: Wheat, hi: गेहूँ, kn: ಗೋಧಿ, bn: গম}
+  maize: {en: Maize (corn), hi: मक्का, kn: ಮೆಕ್ಕೆಜೋಳ, bn: ভুট্টা}
+  apple: {en: Apple, hi: सेब, kn: ಸೇಬು, bn: আপেল}
+  grape: {en: Grape, hi: अंगूर, kn: ದ್ರಾಕ್ಷಿ, bn: আঙুর}
+  bell_pepper: {en: Bell pepper, hi: शिमला मिर्च, kn: ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ, bn: ক্যাপসিকাম}
+  chilli: {en: Chilli, hi: मिर्च, kn: ಮೆಣಸಿನಕಾಯಿ, bn: লঙ্কা}
+  cherry: {en: Cherry, hi: चेरी, kn: ಚೆರ್ರಿ, bn: চেরি}
+  peach: {en: Peach, hi: आड़ू, kn: ಪೀಚ್, bn: পিচ}
+  orange: {en: Orange, hi: संतरा, kn: ಕಿತ್ತಳೆ, bn: কমলালেবু}
+  citrus: {en: Citrus, hi: नींबू वर्गीय, kn: ನಿಂಬೆ ಜಾತಿ, bn: লেবুজাতীয় ফল}
+  lemon: {en: Lemon, hi: नींबू, kn: ನಿಂಬೆ, bn: লেবু}
+  strawberry: {en: Strawberry, hi: स्ट्रॉबेरी, kn: ಸ್ಟ್ರಾಬೆರಿ, bn: স্ট্রবেরি}
+  blueberry: {en: Blueberry, hi: ब्लूबेरी, kn: ಬ್ಲೂಬೆರಿ, bn: ব্লুবেরি}
+  raspberry: {en: Raspberry, hi: रास्पबेरी, kn: ರಾಸ್ಪ್ಬೆರಿ, bn: র‍্যাস্পবেরি}
+  soybean: {en: Soybean, hi: सोयाबीन, kn: ಸೋಯಾಬೀನ್, bn: সয়াবিন}
+  squash: {en: Squash, hi: कद्दू वर्गीय, kn: ಕುಂಬಳ ಜಾತಿ, bn: কুমড়াজাতীয় সবজি}
+  sugarcane: {en: Sugarcane, hi: गन्ना, kn: ಕಬ್ಬು, bn: আখ}
+  cotton: {en: Cotton, hi: कपास, kn: ಹತ್ತಿ, bn: তুলা}
+  mango: {en: Mango, hi: आम, kn: ಮಾವು, bn: আম}
+  banana: {en: Banana, hi: केला, kn: ಬಾಳೆ, bn: কলা}
+  cassava: {en: Cassava, hi: कसावा, kn: ಮರಗೆಣಸು, bn: কাসাভা}
+  cashew: {en: Cashew, hi: काजू, kn: ಗೋಡಂಬಿ, bn: কাজু}
+  groundnut: {en: Groundnut, hi: मूँगफली, kn: ಶೇಂಗಾ, bn: চিনাবাদাম}
+  coffee: {en: Coffee, hi: कॉफ़ी, kn: ಕಾಫಿ, bn: কফি}
+  tea: {en: Tea, hi: चाय, kn: ಚಹಾ, bn: চা}
+  cucumber: {en: Cucumber, hi: खीरा, kn: ಸೌತೆಕಾಯಿ, bn: শসা}
+  guava: {en: Guava, hi: अमरूद, kn: ಸೀಬೆ, bn: পেয়ারা}
+  papaya: {en: Papaya, hi: पपीता, kn: ಪಪ್ಪಾಯಿ, bn: পেঁপে}
+  jackfruit: {en: Jackfruit, hi: कटहल, kn: ಹಲಸು, bn: কাঁঠাল}
+  pomegranate: {en: Pomegranate, hi: अनार, kn: ದಾಳಿಂಬೆ, bn: ডালিম}
+  onion: {en: Onion, hi: प्याज़, kn: ಈರುಳ್ಳಿ, bn: পেঁয়াজ}
+  brinjal: {en: Brinjal, hi: बैंगन, kn: ಬದನೆಕಾಯಿ, bn: বেগুন}
+  okra: {en: Okra, hi: भिंडी, kn: ಬೆಂಡೆಕಾಯಿ, bn: ঢেঁড়স}
+  coconut: {en: Coconut, hi: नारियल, kn: ತೆಂಗು, bn: নারকেল}
+  bean: {en: Bean, hi: सेम, kn: ಹುರುಳಿಕಾಯಿ, bn: শিম}
+  mustard: {en: Mustard, hi: सरसों, kn: ಸಾಸಿವೆ, bn: সরষে}
+  sunflower: {en: Sunflower, hi: सूरजमुखी, kn: ಸೂರ್ಯಕಾಂತಿ, bn: সূর্যমুখী}
 
 # kind decides the general advice below. risk is the 0-1 base risk. peak = growth stages with most damage.
 diseases:
-  healthy: {kind: healthy, risk: 0.05, name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ}}
-  early_blight: {kind: fungal, risk: 0.55, peak: [vegetative, flowering], name: {en: Early Blight, hi: अगेती झुलसा, kn: ಆರಂಭಿಕ ಅಂಗಮಾರಿ}}
-  late_blight: {kind: fungal, risk: 0.9, peak: [vegetative, flowering, maturity], name: {en: Late Blight, hi: पछेती झुलसा, kn: ತಡವಾದ ಅಂಗಮಾರಿ}}
-  leaf_mold: {kind: fungal, risk: 0.5, peak: [flowering, maturity], name: {en: Leaf Mold, hi: पर्ण फफूंद, kn: ಎಲೆ ಅಚ್ಚು}}
-  bacterial_spot: {kind: bacterial, risk: 0.65, peak: [seedling, vegetative, flowering], name: {en: Bacterial Spot, hi: जीवाणु धब्बा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಚುಕ್ಕೆ}}
-  septoria_leaf_spot: {kind: fungal, risk: 0.55, peak: [vegetative, flowering], name: {en: Septoria Leaf Spot, hi: सेप्टोरिया पर्ण धब्बा, kn: ಸೆಪ್ಟೋರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ}}
-  septoria: {kind: fungal, risk: 0.6, peak: [vegetative, flowering], name: {en: Septoria Leaf Blotch, hi: सेप्टोरिया पर्ण धब्बा, kn: ಸೆಪ್ಟೋರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ}}
-  spider_mites: {kind: pest, risk: 0.5, peak: [vegetative, flowering], name: {en: Spider Mites, hi: मकड़ी माइट, kn: ಜೇಡ ನುಸಿ}}
-  target_spot: {kind: fungal, risk: 0.5, name: {en: Target Spot, hi: टारगेट स्पॉट, kn: ಟಾರ್ಗೆಟ್ ಚುಕ್ಕೆ}}
-  yellow_leaf_curl_virus: {kind: viral, risk: 0.85, peak: [seedling, vegetative], name: {en: Yellow Leaf Curl Virus, hi: पीला पर्ण कुंचन विषाणु, kn: ಹಳದಿ ಎಲೆ ಸುರುಳಿ ವೈರಸ್}}
-  leaf_curl: {kind: viral, risk: 0.75, peak: [seedling, vegetative], name: {en: Leaf Curl, hi: पर्ण कुंचन, kn: ಎಲೆ ಸುರುಳಿ ರೋಗ}}
-  mosaic_virus: {kind: viral, risk: 0.7, peak: [seedling, vegetative], name: {en: Mosaic Virus, hi: मोज़ेक विषाणु, kn: ಮೊಸಾಯಿಕ್ ವೈರಸ್}}
-  streak_virus: {kind: viral, risk: 0.7, peak: [seedling, vegetative], name: {en: Streak Virus, hi: धारी विषाणु, kn: ಗೆರೆ ವೈರಸ್}}
-  tungro: {kind: viral, risk: 0.8, peak: [seedling, vegetative], name: {en: Tungro, hi: टुंग्रो, kn: ಟುಂಗ್ರೋ}}
-  citrus_greening: {kind: bacterial, risk: 0.95, name: {en: Citrus Greening, hi: सिट्रस ग्रीनिंग, kn: ಸಿಟ್ರಸ್ ಗ್ರೀನಿಂಗ್}}
-  apple_scab: {kind: fungal, risk: 0.6, peak: [vegetative, flowering], name: {en: Apple Scab, hi: सेब का स्कैब, kn: ಸೇಬಿನ ಕಜ್ಜಿ ರೋಗ}}
-  scab: {kind: fungal, risk: 0.55, name: {en: Scab, hi: स्कैब, kn: ಕಜ್ಜಿ ರೋಗ}}
-  black_rot: {kind: fungal, risk: 0.7, peak: [flowering, maturity], name: {en: Black Rot, hi: काला सड़न, kn: ಕಪ್ಪು ಕೊಳೆ}}
-  cedar_apple_rust: {kind: fungal, risk: 0.5, name: {en: Cedar Apple Rust, hi: सीडर एप्पल रतुआ, kn: ಸೀಡರ್ ಸೇಬು ತುಕ್ಕು}}
-  black_measles: {kind: fungal, risk: 0.7, name: {en: Black Measles (Esca), hi: ब्लैक मीज़ल्स (एस्का), kn: ಬ್ಲ್ಯಾಕ್ ಮೀಸಲ್ಸ್ (ಎಸ್ಕಾ)}}
-  powdery_mildew: {kind: fungal, risk: 0.5, peak: [vegetative, flowering], name: {en: Powdery Mildew, hi: चूर्णिल आसिता, kn: ಬೂದಿ ರೋಗ}}
-  downy_mildew: {kind: fungal, risk: 0.7, peak: [vegetative, flowering], name: {en: Downy Mildew, hi: मृदुरोमिल आसिता, kn: ಕೇದಿಗೆ ರೋಗ}}
-  gray_leaf_spot: {kind: fungal, risk: 0.6, peak: [vegetative, flowering], name: {en: Gray Leaf Spot, hi: धूसर पर्ण धब्बा, kn: ಬೂದು ಎಲೆ ಚುಕ್ಕೆ}}
-  common_rust: {kind: fungal, risk: 0.55, peak: [vegetative, flowering], name: {en: Common Rust, hi: सामान्य रतुआ, kn: ಸಾಮಾನ್ಯ ತುಕ್ಕು ರೋಗ}}
-  northern_leaf_blight: {kind: fungal, risk: 0.7, peak: [vegetative, flowering], name: {en: Northern Leaf Blight, hi: उत्तरी पर्ण झुलसा, kn: ಉತ್ತರ ಎಲೆ ಅಂಗಮಾರಿ}}
-  leaf_blight: {kind: fungal, risk: 0.65, peak: [vegetative, flowering], name: {en: Leaf Blight, hi: पर्ण झुलसा, kn: ಎಲೆ ಅಂಗಮಾರಿ}}
-  leaf_spot: {kind: fungal, risk: 0.5, name: {en: Leaf Spot, hi: पर्ण धब्बा, kn: ಎಲೆ ಚುಕ್ಕೆ}}
-  leaf_scorch: {kind: fungal, risk: 0.5, name: {en: Leaf Scorch, hi: पर्ण झुलसन, kn: ಎಲೆ ಸುಡು ರೋಗ}}
-  leaf_scald: {kind: fungal, risk: 0.55, name: {en: Leaf Scald, hi: लीफ स्कैल्ड, kn: ಎಲೆ ಸ್ಕಾಲ್ಡ್}}
-  brown_spot: {kind: fungal, risk: 0.5, peak: [vegetative, flowering], name: {en: Brown Spot, hi: भूरा धब्बा, kn: ಕಂದು ಚುಕ್ಕೆ}}
-  leaf_blast: {kind: fungal, risk: 0.85, peak: [seedling, vegetative, flowering], name: {en: Blast, hi: झुलसा रोग (ब्लास्ट), kn: ಬೆಂಕಿ ರೋಗ (ಬ್ಲಾಸ್ಟ್)}}
-  neck_blast: {kind: fungal, risk: 0.9, peak: [flowering, maturity], name: {en: Neck Blast, hi: गर्दन ब्लास्ट, kn: ಕುತ್ತಿಗೆ ಬೆಂಕಿ ರೋಗ}}
-  bacterial_leaf_blight: {kind: bacterial, risk: 0.8, peak: [vegetative, flowering], name: {en: Bacterial Leaf Blight, hi: जीवाणु पर्ण झुलसा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಅಂಗಮಾರಿ}}
-  bacterial_blight: {kind: bacterial, risk: 0.75, peak: [vegetative, flowering], name: {en: Bacterial Blight, hi: जीवाणु झुलसा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಅಂಗಮಾರಿ}}
-  leaf_smut: {kind: fungal, risk: 0.4, name: {en: Leaf Smut, hi: पर्ण कंड, kn: ಎಲೆ ಕಾಡಿಗೆ ರೋಗ}}
-  sheath_blight: {kind: fungal, risk: 0.7, peak: [vegetative, flowering], name: {en: Sheath Blight, hi: पर्णच्छद झुलसा, kn: ಎಲೆ ಕವಚ ಅಂಗಮಾರಿ}}
-  hispa: {kind: pest, risk: 0.55, peak: [seedling, vegetative], name: {en: Hispa, hi: हिस्पा कीट, kn: ಹಿಸ್ಪಾ ಕೀಟ}}
-  leaf_rust: {kind: fungal, risk: 0.75, peak: [vegetative, flowering], name: {en: Leaf Rust, hi: पत्ती रतुआ, kn: ಎಲೆ ತುಕ್ಕು ರೋಗ}}
-  stripe_rust: {kind: fungal, risk: 0.85, peak: [vegetative, flowering], name: {en: Stripe (Yellow) Rust, hi: पीला रतुआ, kn: ಹಳದಿ ತುಕ್ಕು ರೋಗ}}
-  stem_rust: {kind: fungal, risk: 0.85, peak: [flowering, maturity], name: {en: Stem Rust, hi: तना रतुआ, kn: ಕಾಂಡ ತುಕ್ಕು ರೋಗ}}
-  rust: {kind: fungal, risk: 0.65, peak: [vegetative, flowering], name: {en: Rust, hi: रतुआ, kn: ತುಕ್ಕು ರೋಗ}}
-  red_rust: {kind: fungal, risk: 0.5, name: {en: Red Rust, hi: लाल रतुआ, kn: ಕೆಂಪು ತುಕ್ಕು}}
-  red_rot: {kind: fungal, risk: 0.9, peak: [vegetative, maturity], name: {en: Red Rot, hi: लाल सड़न, kn: ಕೆಂಪು ಕೊಳೆ ರೋಗ}}
-  yellow_leaf_disease: {kind: viral, risk: 0.65, name: {en: Yellow Leaf Disease, hi: पीला पत्ता रोग, kn: ಹಳದಿ ಎಲೆ ರೋಗ}}
-  anthracnose: {kind: fungal, risk: 0.65, peak: [flowering, maturity], name: {en: Anthracnose, hi: एन्थ्रेक्नोज़, kn: ಚಿಬ್ಬು ರೋಗ}}
-  die_back: {kind: fungal, risk: 0.7, name: {en: Die Back, hi: डाई बैक, kn: ಟೊಂಗೆ ಒಣಗು ರೋಗ}}
-  sooty_mould: {kind: fungal, risk: 0.35, name: {en: Sooty Mould, hi: काली फफूंद, kn: ಕಪ್ಪು ಬೂಷ್ಟು}}
-  gummosis: {kind: fungal, risk: 0.6, name: {en: Gummosis, hi: गोंदार्ति, kn: ಅಂಟು ಸ್ರಾವ ರೋಗ}}
-  sigatoka: {kind: fungal, risk: 0.75, peak: [vegetative, flowering], name: {en: Sigatoka, hi: सिगाटोका, kn: ಸಿಗಾಟೋಕ ಎಲೆ ಚುಕ್ಕೆ}}
-  fusarium_wilt: {kind: fungal, risk: 0.9, name: {en: Fusarium Wilt, hi: फ्यूज़ेरियम उकठा, kn: ಫ್ಯುಸೇರಿಯಂ ಸೊರಗು ರೋಗ}}
-  wilt: {kind: fungal, risk: 0.8, name: {en: Wilt, hi: उकठा, kn: ಸೊರಗು ರೋಗ}}
-  bacterial_canker: {kind: bacterial, risk: 0.7, name: {en: Bacterial Canker, hi: जीवाणु कैंकर, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಕಜ್ಜಿ}}
-  leaf_miner: {kind: pest, risk: 0.45, name: {en: Leaf Miner, hi: पर्ण सुरंगक, kn: ಎಲೆ ಸುರಂಗ ಕೀಟ}}
-  green_mite: {kind: pest, risk: 0.5, name: {en: Green Mite, hi: हरी माइट, kn: ಹಸಿರು ನುಸಿ}}
-  leaf_beetle: {kind: pest, risk: 0.45, name: {en: Leaf Beetle, hi: पर्ण भृंग, kn: ಎಲೆ ದುಂಬಿ}}
-  fall_armyworm: {kind: pest, risk: 0.85, peak: [seedling, vegetative], name: {en: Fall Armyworm, hi: फॉल आर्मीवर्म, kn: ಸೈನಿಕ ಹುಳು}}
-  grasshopper: {kind: pest, risk: 0.45, name: {en: Grasshopper Damage, hi: टिड्डा क्षति, kn: ಮಿಡತೆ ಹಾನಿ}}
-  aphids: {kind: pest, risk: 0.5, peak: [seedling, vegetative], name: {en: Aphids, hi: माहू, kn: ಹೇನು}}
-  gall_midge: {kind: pest, risk: 0.5, name: {en: Gall Midge, hi: गाल मिज, kn: ಗಂಟು ನೊಣ}}
-  cutting_weevil: {kind: pest, risk: 0.45, name: {en: Cutting Weevil, hi: कटिंग वीविल, kn: ಕತ್ತರಿಸುವ ಸೊಂಡಿಲು ಹುಳು}}
+  healthy: {kind: healthy, risk: 0.05, name: {en: Healthy, hi: स्वस्थ, kn: ಆರೋಗ್ಯಕರ, bn: সুস্থ}}
+  early_blight: {kind: fungal, risk: 0.55, peak: [vegetative, flowering], name: {en: Early Blight, hi: अगेती झुलसा, kn: ಆರಂಭಿಕ ಅಂಗಮಾರಿ, bn: আগাম ধসা রোগ}}
+  late_blight: {kind: fungal, risk: 0.9, peak: [vegetative, flowering, maturity], name: {en: Late Blight, hi: पछेती झुलसा, kn: ತಡವಾದ ಅಂಗಮಾರಿ, bn: নাবি ধসা রোগ}}
+  leaf_mold: {kind: fungal, risk: 0.5, peak: [flowering, maturity], name: {en: Leaf Mold, hi: पर्ण फफूंद, kn: ಎಲೆ ಅಚ್ಚು, bn: পাতার ছাতা রোগ}}
+  bacterial_spot: {kind: bacterial, risk: 0.65, peak: [seedling, vegetative, flowering], name: {en: Bacterial Spot, hi: जीवाणु धब्बा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಚುಕ್ಕೆ, bn: ব্যাকটেরিয়াজনিত দাগ}}
+  septoria_leaf_spot: {kind: fungal, risk: 0.55, peak: [vegetative, flowering], name: {en: Septoria Leaf Spot, hi: सेप्टोरिया पर्ण धब्बा, kn: ಸೆಪ್ಟೋರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ, bn: সেপ্টোরিয়া পাতার দাগ}}
+  septoria: {kind: fungal, risk: 0.6, peak: [vegetative, flowering], name: {en: Septoria Leaf Blotch, hi: सेप्टोरिया पर्ण धब्बा, kn: ಸೆಪ್ಟೋರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ, bn: সেপ্টোরিয়া পাতার দাগ}}
+  spider_mites: {kind: pest, risk: 0.5, peak: [vegetative, flowering], name: {en: Spider Mites, hi: मकड़ी माइट, kn: ಜೇಡ ನುಸಿ, bn: মাকড়সা মাইট}}
+  target_spot: {kind: fungal, risk: 0.5, name: {en: Target Spot, hi: टारगेट स्पॉट, kn: ಟಾರ್ಗೆಟ್ ಚುಕ್ಕೆ, bn: টার্গেট স্পট}}
+  yellow_leaf_curl_virus: {kind: viral, risk: 0.85, peak: [seedling, vegetative], name: {en: Yellow Leaf Curl Virus, hi: पीला पर्ण कुंचन विषाणु, kn: ಹಳದಿ ಎಲೆ ಸುರುಳಿ ವೈರಸ್, bn: হলুদ পাতা কোঁকড়ানো ভাইরাস}}
+  leaf_curl: {kind: viral, risk: 0.75, peak: [seedling, vegetative], name: {en: Leaf Curl, hi: पर्ण कुंचन, kn: ಎಲೆ ಸುರುಳಿ ರೋಗ, bn: পাতা কোঁকড়ানো রোগ}}
+  mosaic_virus: {kind: viral, risk: 0.7, peak: [seedling, vegetative], name: {en: Mosaic Virus, hi: मोज़ेक विषाणु, kn: ಮೊಸಾಯಿಕ್ ವೈರಸ್, bn: মোজাইক ভাইরাস}}
+  streak_virus: {kind: viral, risk: 0.7, peak: [seedling, vegetative], name: {en: Streak Virus, hi: धारी विषाणु, kn: ಗೆರೆ ವೈರಸ್, bn: স্ট্রিক ভাইরাস}}
+  tungro: {kind: viral, risk: 0.8, peak: [seedling, vegetative], name: {en: Tungro, hi: टुंग्रो, kn: ಟುಂಗ್ರೋ, bn: টুংরো}}
+  citrus_greening: {kind: bacterial, risk: 0.95, name: {en: Citrus Greening, hi: सिट्रस ग्रीनिंग, kn: ಸಿಟ್ರಸ್ ಗ್ರೀನಿಂಗ್, bn: সিট্রাস গ্রিনিং}}
+  apple_scab: {kind: fungal, risk: 0.6, peak: [vegetative, flowering], name: {en: Apple Scab, hi: सेब का स्कैब, kn: ಸೇಬಿನ ಕಜ್ಜಿ ರೋಗ, bn: আপেলের স্ক্যাব}}
+  scab: {kind: fungal, risk: 0.55, name: {en: Scab, hi: स्कैब, kn: ಕಜ್ಜಿ ರೋಗ, bn: স্ক্যাব রোগ}}
+  black_rot: {kind: fungal, risk: 0.7, peak: [flowering, maturity], name: {en: Black Rot, hi: काला सड़न, kn: ಕಪ್ಪು ಕೊಳೆ, bn: কালো পচা রোগ}}
+  cedar_apple_rust: {kind: fungal, risk: 0.5, name: {en: Cedar Apple Rust, hi: सीडर एप्पल रतुआ, kn: ಸೀಡರ್ ಸೇಬು ತುಕ್ಕು, bn: সিডার অ্যাপল মরিচা}}
+  black_measles: {kind: fungal, risk: 0.7, name: {en: Black Measles (Esca), hi: ब्लैक मीज़ल्स (एस्का), kn: ಬ್ಲ್ಯಾಕ್ ಮೀಸಲ್ಸ್ (ಎಸ್ಕಾ), bn: ব্ল্যাক মিজলস (এসকা)}}
+  powdery_mildew: {kind: fungal, risk: 0.5, peak: [vegetative, flowering], name: {en: Powdery Mildew, hi: चूर्णिल आसिता, kn: ಬೂದಿ ರೋಗ, bn: পাউডারি মিলডিউ}}
+  downy_mildew: {kind: fungal, risk: 0.7, peak: [vegetative, flowering], name: {en: Downy Mildew, hi: मृदुरोमिल आसिता, kn: ಕೇದಿಗೆ ರೋಗ, bn: ডাউনি মিলডিউ}}
+  gray_leaf_spot: {kind: fungal, risk: 0.6, peak: [vegetative, flowering], name: {en: Gray Leaf Spot, hi: धूसर पर्ण धब्बा, kn: ಬೂದು ಎಲೆ ಚುಕ್ಕೆ, bn: ধূসর পাতার দাগ}}
+  common_rust: {kind: fungal, risk: 0.55, peak: [vegetative, flowering], name: {en: Common Rust, hi: सामान्य रतुआ, kn: ಸಾಮಾನ್ಯ ತುಕ್ಕು ರೋಗ, bn: সাধারণ মরিচা রোগ}}
+  northern_leaf_blight: {kind: fungal, risk: 0.7, peak: [vegetative, flowering], name: {en: Northern Leaf Blight, hi: उत्तरी पर्ण झुलसा, kn: ಉತ್ತರ ಎಲೆ ಅಂಗಮಾರಿ, bn: নর্দার্ন পাতা ধসা}}
+  leaf_blight: {kind: fungal, risk: 0.65, peak: [vegetative, flowering], name: {en: Leaf Blight, hi: पर्ण झुलसा, kn: ಎಲೆ ಅಂಗಮಾರಿ, bn: পাতা ধসা রোগ}}
+  leaf_spot: {kind: fungal, risk: 0.5, name: {en: Leaf Spot, hi: पर्ण धब्बा, kn: ಎಲೆ ಚುಕ್ಕೆ, bn: পাতার দাগ রোগ}}
+  leaf_scorch: {kind: fungal, risk: 0.5, name: {en: Leaf Scorch, hi: पर्ण झुलसन, kn: ಎಲೆ ಸುಡು ರೋಗ, bn: পাতা ঝলসানো}}
+  leaf_scald: {kind: fungal, risk: 0.55, name: {en: Leaf Scald, hi: लीफ स्कैल्ड, kn: ಎಲೆ ಸ್ಕಾಲ್ಡ್, bn: পাতা স্ক্যাল্ড}}
+  brown_spot: {kind: fungal, risk: 0.5, peak: [vegetative, flowering], name: {en: Brown Spot, hi: भूरा धब्बा, kn: ಕಂದು ಚುಕ್ಕೆ, bn: বাদামি দাগ রোগ}}
+  leaf_blast: {kind: fungal, risk: 0.85, peak: [seedling, vegetative, flowering], name: {en: Blast, hi: झुलसा रोग (ब्लास्ट), kn: ಬೆಂಕಿ ರೋಗ (ಬ್ಲಾಸ್ಟ್), bn: ব্লাস্ট রোগ}}
+  neck_blast: {kind: fungal, risk: 0.9, peak: [flowering, maturity], name: {en: Neck Blast, hi: गर्दन ब्लास्ट, kn: ಕುತ್ತಿಗೆ ಬೆಂಕಿ ರೋಗ, bn: নেক ব্লাস্ট}}
+  bacterial_leaf_blight: {kind: bacterial, risk: 0.8, peak: [vegetative, flowering], name: {en: Bacterial Leaf Blight, hi: जीवाणु पर्ण झुलसा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಅಂಗಮಾರಿ, bn: ব্যাকটেরিয়াজনিত পাতা ঝলসা}}
+  bacterial_blight: {kind: bacterial, risk: 0.75, peak: [vegetative, flowering], name: {en: Bacterial Blight, hi: जीवाणु झुलसा, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಅಂಗಮಾರಿ, bn: ব্যাকটেরিয়াজনিত ধসা}}
+  leaf_smut: {kind: fungal, risk: 0.4, name: {en: Leaf Smut, hi: पर्ण कंड, kn: ಎಲೆ ಕಾಡಿಗೆ ರೋಗ, bn: পাতার কালো ছোপ রোগ}}
+  sheath_blight: {kind: fungal, risk: 0.7, peak: [vegetative, flowering], name: {en: Sheath Blight, hi: पर्णच्छद झुलसा, kn: ಎಲೆ ಕವಚ ಅಂಗಮಾರಿ, bn: খোলপচা রোগ}}
+  hispa: {kind: pest, risk: 0.55, peak: [seedling, vegetative], name: {en: Hispa, hi: हिस्पा कीट, kn: ಹಿಸ್ಪಾ ಕೀಟ, bn: হিস্পা পোকা}}
+  leaf_rust: {kind: fungal, risk: 0.75, peak: [vegetative, flowering], name: {en: Leaf Rust, hi: पत्ती रतुआ, kn: ಎಲೆ ತುಕ್ಕು ರೋಗ, bn: পাতার মরিচা রোগ}}
+  stripe_rust: {kind: fungal, risk: 0.85, peak: [vegetative, flowering], name: {en: Stripe (Yellow) Rust, hi: पीला रतुआ, kn: ಹಳದಿ ತುಕ್ಕು ರೋಗ, bn: হলুদ মরিচা রোগ}}
+  stem_rust: {kind: fungal, risk: 0.85, peak: [flowering, maturity], name: {en: Stem Rust, hi: तना रतुआ, kn: ಕಾಂಡ ತುಕ್ಕು ರೋಗ, bn: কাণ্ডের মরিচা রোগ}}
+  rust: {kind: fungal, risk: 0.65, peak: [vegetative, flowering], name: {en: Rust, hi: रतुआ, kn: ತುಕ್ಕು ರೋಗ, bn: মরিচা রোগ}}
+  red_rust: {kind: fungal, risk: 0.5, name: {en: Red Rust, hi: लाल रतुआ, kn: ಕೆಂಪು ತುಕ್ಕು, bn: লাল মরিচা}}
+  red_rot: {kind: fungal, risk: 0.9, peak: [vegetative, maturity], name: {en: Red Rot, hi: लाल सड़न, kn: ಕೆಂಪು ಕೊಳೆ ರೋಗ, bn: লাল পচা রোগ}}
+  yellow_leaf_disease: {kind: viral, risk: 0.65, name: {en: Yellow Leaf Disease, hi: पीला पत्ता रोग, kn: ಹಳದಿ ಎಲೆ ರೋಗ, bn: হলুদ পাতা রোগ}}
+  anthracnose: {kind: fungal, risk: 0.65, peak: [flowering, maturity], name: {en: Anthracnose, hi: एन्थ्रेक्नोज़, kn: ಚಿಬ್ಬು ರೋಗ, bn: অ্যানথ্রাকনোজ}}
+  die_back: {kind: fungal, risk: 0.7, name: {en: Die Back, hi: डाई बैक, kn: ಟೊಂಗೆ ಒಣಗು ರೋಗ, bn: ডাইব্যাক রোগ}}
+  sooty_mould: {kind: fungal, risk: 0.35, name: {en: Sooty Mould, hi: काली फफूंद, kn: ಕಪ್ಪು ಬೂಷ್ಟು, bn: কালো ছত্রাক (সুটি মোল্ড)}}
+  gummosis: {kind: fungal, risk: 0.6, name: {en: Gummosis, hi: गोंदार्ति, kn: ಅಂಟು ಸ್ರಾವ ರೋಗ, bn: গাম নিঃসরণ রোগ}}
+  sigatoka: {kind: fungal, risk: 0.75, peak: [vegetative, flowering], name: {en: Sigatoka, hi: सिगाटोका, kn: ಸಿಗಾಟೋಕ ಎಲೆ ಚುಕ್ಕೆ, bn: সিগাটোকা}}
+  fusarium_wilt: {kind: fungal, risk: 0.9, name: {en: Fusarium Wilt, hi: फ्यूज़ेरियम उकठा, kn: ಫ್ಯುಸೇರಿಯಂ ಸೊರಗು ರೋಗ, bn: ফুসারিয়াম উইল্ট}}
+  wilt: {kind: fungal, risk: 0.8, name: {en: Wilt, hi: उकठा, kn: ಸೊರಗು ರೋಗ, bn: ঢলে পড়া রোগ}}
+  bacterial_canker: {kind: bacterial, risk: 0.7, name: {en: Bacterial Canker, hi: जीवाणु कैंकर, kn: ಬ್ಯಾಕ್ಟೀರಿಯಾ ಕಜ್ಜಿ, bn: ব্যাকটেরিয়াজনিত ক্যাংকার}}
+  leaf_miner: {kind: pest, risk: 0.45, name: {en: Leaf Miner, hi: पर्ण सुरंगक, kn: ಎಲೆ ಸುರಂಗ ಕೀಟ, bn: পাতা সুড়ঙ্গকারী পোকা}}
+  green_mite: {kind: pest, risk: 0.5, name: {en: Green Mite, hi: हरी माइट, kn: ಹಸಿರು ನುಸಿ, bn: সবুজ মাইট}}
+  leaf_beetle: {kind: pest, risk: 0.45, name: {en: Leaf Beetle, hi: पर्ण भृंग, kn: ಎಲೆ ದುಂಬಿ, bn: পাতার বিটল}}
+  fall_armyworm: {kind: pest, risk: 0.85, peak: [seedling, vegetative], name: {en: Fall Armyworm, hi: फॉल आर्मीवर्म, kn: ಸೈನಿಕ ಹುಳು, bn: ফল আর্মিওয়ার্ম}}
+  grasshopper: {kind: pest, risk: 0.45, name: {en: Grasshopper Damage, hi: टिड्डा क्षति, kn: ಮಿಡತೆ ಹಾನಿ, bn: ফড়িংয়ের ক্ষতি}}
+  aphids: {kind: pest, risk: 0.5, peak: [seedling, vegetative], name: {en: Aphids, hi: माहू, kn: ಹೇನು, bn: জাব পোকা}}
+  gall_midge: {kind: pest, risk: 0.5, name: {en: Gall Midge, hi: गाल मिज, kn: ಗಂಟು ನೊಣ, bn: গল মিজ (গলমাছি)}}
+  cutting_weevil: {kind: pest, risk: 0.45, name: {en: Cutting Weevil, hi: कटिंग वीविल, kn: ಕತ್ತರಿಸುವ ಸೊಂಡಿಲು ಹುಳು, bn: কাটিং উইভিল}}
 
 advice:
   healthy:
     en: Leaf looks healthy. Keep checking the crop every week, especially after rain.
     hi: पत्ती स्वस्थ दिख रही है। हर हफ़्ते, खासकर बारिश के बाद, फसल की जाँच करते रहें।
     kn: ಎಲೆ ಆರೋಗ್ಯಕರವಾಗಿದೆ. ಪ್ರತಿ ವಾರ, ವಿಶೇಷವಾಗಿ ಮಳೆಯ ನಂತರ, ಬೆಳೆಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತಿರಿ.
+    bn: পাতা সুস্থ দেখাচ্ছে। প্রতি সপ্তাহে, বিশেষ করে বৃষ্টির পরে, ফসল পরীক্ষা করতে থাকুন।
   fungal:
     en: Likely a fungal disease. Remove and destroy affected leaves, keep leaves dry by watering at the base, improve air flow, and use a recommended fungicide as per the label.
     hi: संभवतः फफूंद रोग। प्रभावित पत्तियाँ हटाकर नष्ट करें, जड़ के पास सिंचाई करके पत्तियाँ सूखी रखें, हवा का संचार बढ़ाएँ और लेबल के अनुसार अनुशंसित फफूंदनाशक का प्रयोग करें।
     kn: ಬಹುಶಃ ಶಿಲೀಂಧ್ರ ರೋಗ. ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದು ನಾಶಪಡಿಸಿ, ಬುಡಕ್ಕೆ ನೀರು ಹಾಕಿ ಎಲೆಗಳನ್ನು ಒಣಗಿರುವಂತೆ ಇಡಿ, ಗಾಳಿಯಾಡುವಿಕೆ ಹೆಚ್ಚಿಸಿ ಮತ್ತು ಲೇಬಲ್ ಪ್ರಕಾರ ಶಿಫಾರಸು ಮಾಡಿದ ಶಿಲೀಂಧ್ರನಾಶಕ ಬಳಸಿ.
+    bn: সম্ভবত ছত্রাকজনিত রোগ। আক্রান্ত পাতা তুলে নষ্ট করুন, গোড়ায় জল দিয়ে পাতা শুকনো রাখুন, বাতাস চলাচল বাড়ান এবং লেবেলের নির্দেশ অনুযায়ী অনুমোদিত ছত্রাকনাশক ব্যবহার করুন।
   bacterial:
     en: Likely a bacterial disease. Remove infected plants or leaves, avoid working in the field when leaves are wet, use clean seed and tools, and apply a copper-based spray as per the label.
     hi: संभवतः जीवाणु रोग। संक्रमित पौधे या पत्तियाँ हटाएँ, पत्तियाँ गीली हों तब खेत में काम न करें, साफ़ बीज और औज़ार इस्तेमाल करें और लेबल के अनुसार कॉपर आधारित छिड़काव करें।
     kn: ಬಹುಶಃ ಬ್ಯಾಕ್ಟೀರಿಯಾ ರೋಗ. ಸೋಂಕಿತ ಸಸ್ಯ ಅಥವಾ ಎಲೆಗಳನ್ನು ತೆಗೆಯಿರಿ, ಎಲೆಗಳು ಒದ್ದೆಯಾಗಿರುವಾಗ ಹೊಲದಲ್ಲಿ ಕೆಲಸ ಮಾಡಬೇಡಿ, ಶುದ್ಧ ಬೀಜ ಮತ್ತು ಉಪಕರಣ ಬಳಸಿ ಮತ್ತು ಲೇಬಲ್ ಪ್ರಕಾರ ತಾಮ್ರ ಆಧಾರಿತ ಸಿಂಪಡಣೆ ಮಾಡಿ.
+    bn: সম্ভবত ব্যাকটেরিয়াজনিত রোগ। আক্রান্ত গাছ বা পাতা সরিয়ে ফেলুন, পাতা ভেজা থাকলে জমিতে কাজ করবেন না, পরিষ্কার বীজ ও যন্ত্র ব্যবহার করুন এবং লেবেল অনুযায়ী তামা-ভিত্তিক স্প্রে দিন।
   viral:
     en: Likely a viral disease, which sprays cannot cure. Remove and destroy infected plants, control the insects that spread it (whiteflies, aphids, leafhoppers), and plant resistant varieties next season.
     hi: संभवतः विषाणु रोग, जो छिड़काव से ठीक नहीं होता। संक्रमित पौधे उखाड़कर नष्ट करें, इसे फैलाने वाले कीटों (सफ़ेद मक्खी, माहू, फुदका) को नियंत्रित करें और अगले मौसम में प्रतिरोधी किस्में लगाएँ।
     kn: ಬಹುಶಃ ವೈರಸ್ ರೋಗ, ಸಿಂಪಡಣೆಯಿಂದ ಗುಣವಾಗುವುದಿಲ್ಲ. ಸೋಂಕಿತ ಸಸ್ಯಗಳನ್ನು ಕಿತ್ತು ನಾಶಪಡಿಸಿ, ಇದನ್ನು ಹರಡುವ ಕೀಟಗಳನ್ನು (ಬಿಳಿ ನೊಣ, ಹೇನು, ಜಿಗಿಹುಳು) ನಿಯಂತ್ರಿಸಿ ಮತ್ತು ಮುಂದಿನ ಋತುವಿನಲ್ಲಿ ನಿರೋಧಕ ತಳಿ ಬೆಳೆಯಿರಿ.
+    bn: সম্ভবত ভাইরাসজনিত রোগ, যা স্প্রে করে সারে না। আক্রান্ত গাছ তুলে নষ্ট করুন, যে পোকারা ছড়ায় (সাদা মাছি, জাব পোকা, লিফহপার) তাদের দমন করুন এবং আগামী মরসুমে রোগ-প্রতিরোধী জাত লাগান।
   pest:
     en: Likely pest damage. Check the underside of leaves, remove badly damaged leaves, try neem-based spray first, and use a recommended insecticide or miticide only if the damage keeps spreading.
     hi: संभवतः कीट क्षति। पत्तियों की निचली सतह जाँचें, ज़्यादा क्षतिग्रस्त पत्तियाँ हटाएँ, पहले नीम आधारित छिड़काव आज़माएँ और क्षति बढ़ती रहे तभी अनुशंसित कीटनाशक का प्रयोग करें।
     kn: ಬಹುಶಃ ಕೀಟ ಹಾನಿ. ಎಲೆಗಳ ಕೆಳಭಾಗ ಪರಿಶೀಲಿಸಿ, ಹೆಚ್ಚು ಹಾನಿಯಾದ ಎಲೆಗಳನ್ನು ತೆಗೆಯಿರಿ, ಮೊದಲು ಬೇವು ಆಧಾರಿತ ಸಿಂಪಡಣೆ ಪ್ರಯತ್ನಿಸಿ ಮತ್ತು ಹಾನಿ ಹರಡುತ್ತಿದ್ದರೆ ಮಾತ್ರ ಶಿಫಾರಸು ಮಾಡಿದ ಕೀಟನಾಶಕ ಬಳಸಿ.
+    bn: সম্ভবত পোকার আক্রমণ। পাতার নিচের দিক দেখুন, বেশি ক্ষতিগ্রস্ত পাতা সরান, আগে নিমভিত্তিক স্প্রে চেষ্টা করুন এবং ক্ষতি বাড়তে থাকলেই অনুমোদিত কীটনাশক বা মাইটনাশক ব্যবহার করুন।
   unknown:
     en: Remove affected leaves, avoid wetting the leaves when watering, and show a sample to your local agriculture officer or Krishi Vigyan Kendra for a confirmed diagnosis and treatment.
     hi: प्रभावित पत्तियाँ हटाएँ, सिंचाई करते समय पत्तियाँ गीली न करें और पक्की पहचान व उपचार के लिए नमूना स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र को दिखाएँ।
     kn: ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆಯಿರಿ, ನೀರು ಹಾಕುವಾಗ ಎಲೆಗಳನ್ನು ಒದ್ದೆ ಮಾಡಬೇಡಿ ಮತ್ತು ಖಚಿತ ರೋಗನಿರ್ಣಯ ಹಾಗೂ ಚಿಕಿತ್ಸೆಗಾಗಿ ಮಾದರಿಯನ್ನು ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರಕ್ಕೆ ತೋರಿಸಿ.
+    bn: আক্রান্ত পাতা সরিয়ে ফেলুন, জল দেওয়ার সময় পাতা ভেজাবেন না এবং নিশ্চিত রোগ নির্ণয় ও চিকিৎসার জন্য নমুনা নিয়ে স্থানীয় কৃষি আধিকারিক বা কৃষি বিজ্ঞান কেন্দ্রে যান।
