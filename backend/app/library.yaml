@@ -107,6 +107,21 @@ diseases:
   aphids: {kind: pest, risk: 0.5, peak: [seedling, vegetative], name: {en: Aphids, hi: माहू, kn: ಹೇನು, bn: জাব পোকা}}
   gall_midge: {kind: pest, risk: 0.5, name: {en: Gall Midge, hi: गाल मिज, kn: ಗಂಟು ನೊಣ, bn: গল মিজ (গলমাছি)}}
   cutting_weevil: {kind: pest, risk: 0.45, name: {en: Cutting Weevil, hi: कटिंग वीविल, kn: ಕತ್ತರಿಸುವ ಸೊಂಡಿಲು ಹುಳು, bn: কাটিং উইভিল}}
+  # Added for the trained 79-class model. Risk values are team estimates, not measured; hi/bn need native review, kn falls back to English.
+  cordana: {kind: fungal, risk: 0.5, name: {en: Cordana Leaf Spot, hi: कॉर्डाना पर्ण धब्बा, bn: কর্ডানা পাতার দাগ}}
+  pestalotiopsis: {kind: fungal, risk: 0.5, name: {en: Pestalotiopsis Leaf Spot, hi: पेस्टालोटियोप्सिस पर्ण धब्बा, bn: পেস্টালোটিওপসিস পাতার দাগ}}
+  insect: {kind: pest, risk: 0.5, name: {en: Insect Damage, hi: कीट क्षति, bn: পোকার ক্ষতি}}
+  leaf_folder: {kind: pest, risk: 0.55, peak: [vegetative, flowering], name: {en: Leaf Folder, hi: पर्ण लपेटक कीट, bn: পাতা মোড়ানো পোকা}}
+  mold: {kind: fungal, risk: 0.5, name: {en: Mold, hi: फफूंद, bn: ছাতা রোগ}}
+  scald: {kind: fungal, risk: 0.55, name: {en: Scald, hi: स्कैल्ड, bn: স্ক্যাল্ড}}
+  stripes: {kind: unknown, risk: 0.5, name: {en: Stripe Disease, hi: धारीदार रोग, bn: ডোরা রোগ}}
+  banded_chlorosis: {kind: unknown, risk: 0.45, name: {en: Banded Chlorosis, hi: बैंडेड क्लोरोसिस, bn: ব্যান্ডেড ক্লোরোসিস}}
+  dried: {kind: unknown, risk: 0.5, name: {en: Dried Leaves, hi: सूखी पत्तियाँ, bn: শুকনো পাতা}}
+  grassy_shoot: {kind: viral, risk: 0.8, name: {en: Grassy Shoot, hi: घासीय प्ररोह रोग, bn: ঘাসি অঙ্কুর রোগ}}
+  pokkah_boeng: {kind: fungal, risk: 0.6, name: {en: Pokkah Boeng, hi: पोक्काह बोएंग, bn: পোক্কাহ বোয়েং}}
+  sett_rot: {kind: fungal, risk: 0.65, name: {en: Sett Rot, hi: सेट सड़न, bn: সেট পচা রোগ}}
+  smut: {kind: fungal, risk: 0.7, name: {en: Smut, hi: कंड रोग, bn: কালো ছোপ (স্মাট) রোগ}}
+  viral: {kind: viral, risk: 0.7, name: {en: Viral Disease, hi: विषाणु रोग, bn: ভাইরাসজনিত রোগ}}
 
 advice:
   healthy:

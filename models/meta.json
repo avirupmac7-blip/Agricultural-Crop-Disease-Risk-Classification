@@ -1,0 +1,5 @@
+{
+ "arch": "mobilenet_v3_small",
+ "best_val_acc": 0.9342765860337745,
+ "epochs": 5
+}
