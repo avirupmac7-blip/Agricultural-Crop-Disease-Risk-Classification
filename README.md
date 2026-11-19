@@ -1,17 +1,21 @@
 # CropGuard: Agricultural Crop Disease Risk Classification
 
 Web app (FastAPI + React) that takes a leaf photo for **tomato, potato, rice or wheat** and returns the likely disease,
-a Low/Medium/High **risk level**, a **severity estimate**, a **Grad-CAM-style heatmap**, treatment advice
-(English / हिन्दी / ಕನ್ನಡ, with voice output), scan history with trends, an outbreak map and a built-in chatbot.
+a Low/Medium/High **risk level** (value out of 100), a **leaf health score** with a five-step grade (Good to Worst), a **severity estimate**, a **Grad-CAM-style heatmap**, treatment advice
+(English / हिन्दी / ಕನ್ನಡ / বাংলা, with voice output), a sourced crop disease **Guide**, scan history with trends, an outbreak map and a built-in chatbot.
 
 ## Screenshots
-| Scan result (risk, severity, heatmap, advice) | Scan history and risk trend |
+| Scan result (risk, health grade, severity, heatmap, advice) | Guide with sourced detail |
 |---|---|
-| ![Scan result](docs/scan.png) | ![History](docs/history.png) |
+| ![Scan result](docs/scan.png) | ![Guide](docs/guide.png) |
 
-| Outbreak map | Chatbot |
+| Scan history and risk trend | Outbreak map |
 |---|---|
-| ![Outbreak map](docs/map.png) | ![Chatbot](docs/chat.png) |
+| ![History](docs/history.png) | ![Outbreak map](docs/map.png) |
+
+| Chatbot in Bengali |
+|---|
+| ![Chatbot](docs/chat.png) |
 
 *Screenshots are from demo mode (no trained model yet).*
 
@@ -59,7 +63,7 @@ disease is at a peak-damage growth stage, 0.85 otherwise. Levels: <0.35 low, <0.
 Severity is the share of leaf pixels that are not healthy green (colour segmentation, so it is an estimate).
 
 ## Known limits
-- Hindi/Kannada text needs review by a native speaker. Kannada voice depends on the voices installed in the browser.
+- Hindi/Kannada/Bengali text needs review by a native speaker. Kannada voice depends on the voices installed in the browser.
 - Outbreak map uses real scans you submit with location; "Load sample outbreak data" adds clearly fake demo points.
 - Trained models on lab-style datasets (PlantVillage) drop in accuracy on real field photos.
 - Treatment advice is general guidance, not a substitute for an agronomist.

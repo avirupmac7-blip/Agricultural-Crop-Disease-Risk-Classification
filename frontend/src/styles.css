@@ -283,3 +283,9 @@ legend, .field { font-size: var(--step--1); font-weight: 600; color: var(--soil-
 .pills { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .pill.grade-good { background: var(--g-good); } .pill.grade-satisfactory { background: var(--g-sat); }
 .pill.grade-average { background: var(--g-avg); color: var(--soil); } .pill.grade-bad { background: var(--g-bad); } .pill.grade-worst { background: var(--g-worst); }
+
+/* guide polish */
+.guide-card { align-self: start; }
+.guide-card .sourced ul { list-style: disc; }
+.guide-card a, .guide-sources a { color: var(--leaf); text-underline-offset: 2px; }
+.guide-card a:hover, .guide-sources a:hover { color: var(--soil); }
