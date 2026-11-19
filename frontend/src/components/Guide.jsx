@@ -36,6 +36,17 @@ export default function Guide({ lang, t, focus }) {
                 ref={focus?.disease === k && focus?.crop === crop ? focusRef : null}>
                 <h2>{pick(d.name, lang)}</h2>
                 <p>{pick(d.advice, lang)}</p>
+                {d.guide && (
+                  <details className="sourced">
+                    <summary>{t.sourcedDetail}</summary>
+                    {d.guide.symptoms && <p><b>{t.symptoms}:</b> {d.guide.symptoms}</p>}
+                    {d.guide.conditions && <p><b>{t.conditions}:</b> {d.guide.conditions}</p>}
+                    <p><b>{t.management}:</b></p>
+                    <ul>{d.guide.management.map((m, i) => <li key={i}>{m}</li>)}</ul>
+                    <p className="fineprint">{t.sourceLabel}: <a href={d.guide.url} target="_blank" rel="noreferrer noopener">{d.guide.source}</a>. {t.riskBasis}: {d.guide.risk_basis}</p>
+                    <p className="fineprint">{t.englishOnly}</p>
+                  </details>
+                )}
                 <p className="meta">
                   <span>{t.baseRisk}: <b>{Math.round(d.base_risk * 100)}/100</b></span>
                   {d.peak_stages.length > 0 && <span>{t.peak}: <b>{stages(d.peak_stages)}</b></span>}

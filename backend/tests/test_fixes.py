@@ -41,3 +41,11 @@ def test_guide_endpoint():
     t = g["crops"]["tomato"]
     assert t["sources"] and all(s["url"].startswith("https://") for s in t["sources"])
     assert "late_blight" in t["diseases"] and "healthy" not in t["diseases"] and g["general_sources"]
+
+
+def test_guide_has_sourced_text():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    d = TestClient(app).get("/api/guide").json()
+    g = d["crops"]["potato"]["diseases"]["late_blight"]["guide"]
+    assert g["url"].startswith("https://") and g["management"]

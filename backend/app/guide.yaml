@@ -1,0 +1,113 @@
+tomato/early_blight:
+  symptoms: Brown spots on leaves with concentric rings (a bull's-eye look), often with a yellow border.
+    Fruit can show brown rings at the stem end.
+  conditions: Warm, humid, rainy weather, about 24 to 29 °C. The fungus survives in crop debris, can arrive
+    on infected seed and spreads by rain and wind.
+  management:
+  - Remove and destroy crop debris and rotate crops.
+  - Treat seed with Trichoderma asperellum at 4 g per kg of seed.
+  - 'Fungicides listed by TNAU (per acre): iprodione 50% WP 600 g, azoxystrobin 23% SC 200 ml, mancozeb
+    35% SC 1 kg, pyraclostrobin 20% WG 200 g. Check the current label and your local officer before use.'
+  source: 'TNAU Agritech Portal: Early blight of tomato'
+  url: https://agritech.tnau.ac.in/crop_protection/tomato_diseases_2.html
+  risk_basis: Estimate by the project team; no loss figure from a source yet.
+tomato/late_blight:
+  symptoms: Small water-soaked leaf spots that turn brown, with white fuzzy growth underneath in humid
+    weather. Dark greasy patches on stems and sunken brown spots on fruit.
+  conditions: Cool, wet weather (about 15 to 18 °C) with relative humidity above 90%, continuous rain
+    or heavy dew, strong winds that carry spores, and late sowing in the monsoon.
+  management:
+  - Grow a resistant hybrid such as Arka Abhed F1, rotate crops and remove infected parts.
+  - Space and stake plants for airflow, improve drainage, avoid overhead irrigation and use 30-micron
+    black polythene mulch.
+  - 'Spray copper fungicides before the disease appears: copper oxychloride 50% WP at 2.5 g per litre
+    (six sprays at six-day intervals with mulching gave the best results in the ICAR-IIHR study) or copper
+    hydroxide 77% WP at 2.0 g per litre.'
+  source: 'ICAR-IIHR: Late blight of tomato (Indian Horticulture)'
+  url: https://epubs.icar.org.in/index.php/IndHort/article/download/164935/64599/508183
+  risk_basis: High because ICAR-IIHR reports it as a devastating disease that can destroy whole crops
+    in cool, humid weather.
+potato/early_blight:
+  symptoms: ''
+  conditions: Worse in crops with unbalanced fertiliser, especially low nitrogen. Usually less serious
+    than late blight in the hills, but important in some plateau areas.
+  management:
+  - Use disease-free seed and balanced fertiliser.
+  - Spray 1% urea at 45 days and again 8 to 10 days later.
+  - 'Fungicides recommended by ICAR: mancozeb (Dithane M-45) 0.2% or copper oxychloride 0.3%.'
+  - Keep other solanaceous crops away and burn affected haulms after harvest.
+  source: 'ICAR-IARI: Integrated disease management of potato (Indian Farming)'
+  url: https://epubs.icar.org.in/index.php/IndFarm/article/download/93538/37679/240598
+  risk_basis: 'Medium: ICAR describes it as significant in some areas but usually less important than
+    late blight.'
+potato/late_blight:
+  symptoms: Irregular to round leaf lesions, water-soaked in wet weather and drying out in dry weather,
+    with white cottony growth underneath. Stems and leaf stalks turn dark brown and tubers get a reddish-brown
+    dry rot.
+  conditions: Wet weather and rain. It can kill a whole plant and cause heavy yield loss, and in the hills
+    it appears nearly every year. The pathogen adapts fast and can become resistant to fungicides.
+  management:
+  - Plant clean seed, remove volunteer plants, use high ridges and earthing up, and plant early.
+  - Grow resistant varieties such as Kufri Giridhari and Kufri Megha.
+  - Spray a preventive contact fungicide (mancozeb 0.2%) when the canopy starts touching. At the first
+    sign of infection use a systemic product. ICAR prefers cymoxanil-based mixes (cymoxanil + mancozeb
+    0.3%, or dimethomorph 0.3% + mancozeb 0.2%) because of metalaxyl resistance.
+  - In severe cases alternate contact and systemic sprays every 7 to 10 days, and cut and remove haulms
+    once about 75% of the foliage is damaged.
+  source: 'ICAR-IARI: Integrated disease management of potato (Indian Farming)'
+  url: https://epubs.icar.org.in/index.php/IndFarm/article/download/93538/37679/240598
+  risk_basis: 'Highest in the app: ICAR reports heavy yield loss, near-yearly occurrence in the hills
+    and fast fungicide resistance.'
+rice/leaf_blast:
+  symptoms: Small bluish-green flecks that grow into spindle-shaped spots with grey centres and dark brown
+    edges. Spots merge and large leaf areas dry out. Neck and node infection can break the stem or panicle,
+    and neck infection before the milky stage means no grain.
+  conditions: The fungus can infect from seedling to ear heading, and leaf spots enlarge in moist weather.
+  management:
+  - The TNAU disease page lists symptoms only. For fungicide names and timing, ask your local Krishi Vigyan
+    Kendra or TNAU extension office.
+  source: 'TNAU Agritech Portal: Rice blast'
+  url: https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_1.html
+  risk_basis: High because ICAR-NIBSM describes blast as the most important fungal disease of rice in
+    India.
+rice/brown_spot:
+  symptoms: Small spots on leaves, sheaths and husks that grow into dark brown oval lesions with a yellow
+    border and can merge so the leaf dries. Seedlings can die, and spots on husks discolour the grain.
+  conditions: Infects from the seedling stage to the milky grain stage. It lowers germination, grain quality
+    and weight.
+  management:
+  - The TNAU disease page lists symptoms only. For fungicide names and timing, ask your local Krishi Vigyan
+    Kendra.
+  source: 'TNAU Agritech Portal: Rice brown spot'
+  url: https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_2.html
+  risk_basis: Estimate by the project team; no loss figure from a source yet.
+rice/bacterial_leaf_blight:
+  symptoms: Yellow spots along the leaf edges in the nursery. Seedlings can wilt and die 1 to 2 weeks
+    after transplanting (kresek). In older plants, water-soaked streaks become wavy straw-yellow lesions
+    that can cover the whole leaf. Bacterial droplets may dry to a white crust.
+  conditions: Clipped seedling tips at transplanting, heavy rain or dew, flooding, strong winds, 25 to
+    30 °C, and too much nitrogen, especially late top dressing.
+  management:
+  - Avoid clipping seedling tips and avoid late or heavy nitrogen top dressing.
+  - TNAU's monthly pest forecast suggests foliar copper hydroxide 77 WP at 1.25 kg per hectare, or a streptomycin
+    sulphate plus tetracycline combination. Confirm the dose with your local officer.
+  source: 'TNAU Agritech Portal: Rice bacterial leaf blight and TNAU pest forecast (May 2026)'
+  url: https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_3.html
+  risk_basis: Estimate by the project team; TNAU reports it repeatedly in forecasts but gives no loss
+    figure in the sources read.
+wheat/leaf_rust:
+  symptoms: Small yellowish flecks first. About 8 to 10 days later pustules burst and release brick-red
+    spores, which later turn black. This description covers stem and leaf rust.
+  conditions: Spores travel long distances on wind and the pathogens evolve quickly. Warm seasons, such
+    as high January and February temperatures in southern India, favour stem rust. ICAR reports losses
+    of up to 100% for stem rust and up to 50% for leaf rust under favourable conditions.
+  management:
+  - In a Dharwad field trial, two sprays 15 days apart starting at first appearance worked best with hexaconazole
+    + captan 0.2%.
+  - Following hexaconazole + captan with Trichoderma harzianum 1% or azadirachtin 0.5% also gave good
+    control with less chemical use.
+  - Alternate fungicides with biocontrol or botanical products to slow resistance. This is one season
+    at one site, so confirm locally.
+  source: 'ICAR Journal of Cereal Research: Management of rust and spot blotch of wheat (2025)'
+  url: https://epubs.icar.org.in/index.php/JWR/article/download/159763/62948/494548
+  risk_basis: High because ICAR reports up to 50% loss for leaf rust and up to 100% for stem rust.

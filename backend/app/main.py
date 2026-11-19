@@ -1,3 +1,6 @@
+from functools import lru_cache
+from pathlib import Path
+import yaml
 import time
 from fastapi import FastAPI, File, Form, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -21,6 +24,12 @@ GENERAL_SOURCES = [
 ]
 
 
+@lru_cache(maxsize=1)
+def _guide_texts() -> dict:
+    with open(Path(__file__).parent / "guide.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
 @app.get("/api/guide")
 def guide():
     """Text guidance for every crop and disease the app knows, with the official/open sources it should be checked against."""
@@ -28,7 +37,8 @@ def guide():
     for c, cd in registry.crops().items():
         out[c] = {"name": cd["name"], "sources": cd.get("sources", []),
                   "diseases": {k: {"name": d["name"], "advice": d["advice"], "base_risk": d["base_risk"],
-                                   "peak_stages": d.get("peak_stages", [])}
+                                   "peak_stages": d.get("peak_stages", []),
+                                   "guide": _guide_texts().get(f"{c}/{k}")}
                                for k, d in cd["diseases"].items() if k != "healthy"}}
     return {"crops": out, "general_sources": GENERAL_SOURCES}
 

@@ -256,3 +256,8 @@ legend, .field { font-size: var(--step--1); font-weight: 600; color: var(--soil-
 .guide-sources { margin-top: 26px; }
 .guide-sources ul { padding-left: 18px; line-height: 1.7; }
 .guide-sources a { overflow-wrap: anywhere; }
+
+.guide-card .sourced { margin: 10px 0; font-size: .92rem; }
+.guide-card .sourced summary { cursor: pointer; font-weight: 600; color: var(--leaf); }
+.guide-card .sourced ul { padding-left: 18px; margin: 0 0 8px; line-height: 1.5; }
+.guide-card .fineprint { font-size: .8rem; color: var(--soil-soft); }
