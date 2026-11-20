@@ -204,17 +204,31 @@ md("""
 Read the list above. If a folder was mapped to a strange disease name, fix it by editing `DISEASE_ALIASES` in `labels.py` (cell 3), re-running cells 3 and 4.
 Odd names still work in the app: unknown diseases get a readable name, a middle risk (0.5) and general advice.
 """)
-md("## 5. Train (10 to 60 minutes on a T4, depending on `MAX_PER_CLASS`)")
+md("""
+## 5. Train (saved to Google Drive, so a disconnect does not lose the work)
+The first cell connects your Google Drive (allow access when asked). Training writes a checkpoint to
+`MyDrive/cropguard/models` after **every epoch**, plus the shrunken training images as one `images.tar`.
+
+**If Colab disconnects:** reconnect (T4 GPU), then run only: the first cell (pip), all cells in section 1, and the two cells below.
+Do **not** re-run section 4; training unpacks the images from Drive and continues from the last finished epoch.
+To start a brand-new training run instead, add `--fresh` to the train command.
+""")
+code("""
+from google.colab import drive
+drive.mount("/content/drive")
+OUT = "/content/drive/MyDrive/cropguard/models"
+import os; os.makedirs(OUT, exist_ok=True); print("saving to", OUT, "| files there now:", os.listdir(OUT))
+""")
 code("""
 MAX_PER_CLASS = 800     # lower = faster; higher = better for rare classes
 EPOCHS = 8
-!python train.py --data /content/processed --out /content/models --epochs {EPOCHS} --max-per-class {MAX_PER_CLASS}
+!python train.py --data /content/processed --out {OUT} --cache /content/cache --epochs {EPOCHS} --max-per-class {MAX_PER_CLASS}
 """)
 md("## 6. Test on held-out images")
 code("""
-!python evaluate.py /content/models /content/models
+!python evaluate.py {OUT} {OUT}
 from IPython.display import Image as Img, display
-display(Img("/content/models/confusion_matrix.png"))
+display(Img(f"{OUT}/confusion_matrix.png"))
 """)
 md("""
 ## 7. Download the model files
@@ -224,9 +238,9 @@ Unzip `cropguard_model.zip` and copy `model.pt`, `labels.json` and `meta.json` i
 """)
 code("""
 import shutil, json
-assert Path("/content/models/model.pt").exists(), "training did not finish; re-run the Train cell"
-!cd /content/models && zip -q -r /content/cropguard_model.zip model.pt labels.json meta.json confusion_matrix.png report.txt
-print(json.loads(Path("/content/models/meta.json").read_text()))
+assert Path(f"{OUT}/model.pt").exists(), "training did not finish; re-run the Train cell"
+!cd {OUT} && zip -q -r /content/cropguard_model.zip model.pt labels.json meta.json confusion_matrix.png report.txt
+print(json.loads(Path(f"{OUT}/meta.json").read_text()))
 from google.colab import files
 files.download("/content/cropguard_model.zip")
 """)
