@@ -300,3 +300,18 @@ legend, .field { font-size: var(--step--1); font-weight: 600; color: var(--soil-
 .conditions ul { margin: 0; padding-left: 18px; line-height: 1.55; max-width: 72ch; }
 .conditions li { margin-bottom: 6px; }
 .conditions a { color: var(--leaf); font-size: .85rem; }
+
+/* Affected areas view */
+.affected { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 28px; padding-top: 28px; border-top: 1px solid rgba(0,0,0,.1); }
+.affected-img { border-radius: 16px; overflow: hidden; background: #111; line-height: 0; }
+.affected-img img { width: 100%; }
+.affected-info h3 { margin: 0 0 6px; }
+.aff-stats { display: flex; gap: 32px; margin: 16px 0; }
+.aff-stats span { display: block; font-size: var(--step--1); color: var(--soil-soft); }
+.aff-stats b { font-size: 1.8rem; }
+.aff-legend { list-style: none; padding: 0; margin: 0; }
+.aff-legend li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+.aff-legend i { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.aff-legend i.box { background: transparent; border: 3px solid #111; box-shadow: inset 0 0 0 2px #fff; border-radius: 3px; }
+.aff-legend span { flex: 1; }
+@media (max-width: 760px) { .affected { grid-template-columns: 1fr; } }

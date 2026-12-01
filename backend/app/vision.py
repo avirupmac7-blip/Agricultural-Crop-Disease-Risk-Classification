@@ -27,6 +27,29 @@ def _close(mask: np.ndarray, k: int = 9) -> np.ndarray:
     return np.asarray(small.resize((w, h), Image.NEAREST)) > 127
 
 
+
+def _fill_holes(mask: np.ndarray, k: int = 4) -> np.ndarray:
+    """Pixels enclosed by the mask (not reachable from the image border), on a 1/k downsized grid.
+    Large lesions in the middle of a leaf are not green, so closing alone can leave them out of the leaf."""
+    h, w = mask.shape
+    sw, sh = max(w // k, 1), max(h // k, 1)
+    m = np.asarray(Image.fromarray((mask * 255).astype("uint8")).resize((sw, sh), Image.NEAREST)) > 127
+    bg = ~m
+    reach = np.zeros_like(bg)
+    stack = [(y, x) for y in range(sh) for x in (0, sw - 1) if bg[y, x]] + \
+            [(y, x) for x in range(sw) for y in (0, sh - 1) if bg[y, x]]
+    for y, x in stack:
+        reach[y, x] = True
+    while stack:
+        y, x = stack.pop()
+        for yy, xx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+            if 0 <= yy < sh and 0 <= xx < sw and bg[yy, xx] and not reach[yy, xx]:
+                reach[yy, xx] = True
+                stack.append((yy, xx))
+    holes = bg & ~reach
+    return np.asarray(Image.fromarray((holes * 255).astype("uint8")).resize((w, h), Image.NEAREST)) > 127
+
+
 def segment(img: Image.Image):
     """Returns (leaf_mask, lesion_mask) boolean arrays.
     Leaf = coloured pixels (not near-white/near-black). Lesion = leaf pixels that are brown/yellow/dark rather than green.
@@ -38,6 +61,7 @@ def segment(img: Image.Image):
     green = (h >= 70) & (h <= 170) & (s > 0.25) & (v >= 0.28)
     if green.mean() >= 0.05:
         leaf = coloured & _close(green)
+        leaf = leaf | (coloured & _fill_holes(leaf))
     else:
         leaf = coloured
     dark = (v < 0.28)
@@ -50,7 +74,7 @@ def analyse(img: Image.Image) -> dict:
     leaf_px = int(leaf.sum())
     if leaf_px < 0.05 * leaf.size:
         return {"leaf_found": False, "severity": 0.0, "leaf_fraction": leaf_px / leaf.size,
-                "lesion_mask": lesion, "features": {}}
+                "lesion_mask": lesion, "leaf_mask": leaf, "features": {}}
     sev = float(lesion.sum() / max(leaf_px, 1))
     hsv = _hsv(img)
     feats = {"hue": 0.0, "val": 0.0}
@@ -58,7 +82,7 @@ def analyse(img: Image.Image) -> dict:
         feats = {"hue": float(np.median(hsv[..., 0][lesion]) * 360),
                  "val": float(np.median(hsv[..., 2][lesion]))}
     return {"leaf_found": True, "severity": min(1.0, sev), "leaf_fraction": leaf_px / leaf.size,
-            "lesion_mask": lesion, "features": feats}
+            "lesion_mask": lesion, "leaf_mask": leaf, "features": feats}
 
 
 def severity_label(sev: float) -> str:

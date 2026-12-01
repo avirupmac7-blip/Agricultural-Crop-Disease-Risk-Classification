@@ -6,7 +6,7 @@ from starlette.concurrency import run_in_threadpool
 from fastapi import FastAPI, File, Form, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from . import registry, vision, risk, db, chatbot, weather, field_conditions
+from . import registry, vision, risk, db, chatbot, weather, field_conditions, affected
 from .predictor import get_predictor
 
 app = FastAPI(title="Crop Disease Risk Classification API")
@@ -118,6 +118,7 @@ async def predict(file: UploadFile = File(...), crop: str | None = Form(None), s
         "severity": {"fraction": round(sev, 3), "label": vision.severity_label(sev)},
         "risk": r,
         "heatmap_png_b64": vision.heat_to_overlay_b64(img, res["heat"]),
+        "affected": affected.affected_regions(img, an["leaf_mask"], an["lesion_mask"]),
     }
 
 

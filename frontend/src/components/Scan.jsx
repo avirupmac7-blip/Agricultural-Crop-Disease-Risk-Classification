@@ -22,6 +22,43 @@ function Compare({ before, after, t }) {
   );
 }
 
+const AFF = {
+  en: { title: "Affected areas", sub: "Diseased patches outlined and coloured by how badly they are affected.", severe: "Severe", moderate: "Moderate", mild: "Mild", healthy: "Healthy (left as is)", most: "Most affected area", total: "Leaf affected", patches: "Patches found", ofLeaf: "of leaf", none: "No diseased patches found on this leaf." },
+  hi: { title: "प्रभावित हिस्से", sub: "रोगग्रस्त हिस्सों को घेरा गया है और नुकसान के हिसाब से रंगा गया है।", severe: "गंभीर", moderate: "मध्यम", mild: "हल्का", healthy: "स्वस्थ (वैसा ही)", most: "सबसे अधिक प्रभावित हिस्सा", total: "पत्ती प्रभावित", patches: "मिले धब्बे", ofLeaf: "पत्ती का", none: "इस पत्ती पर कोई रोगग्रस्त धब्बा नहीं मिला।" },
+  kn: { title: "ಬಾಧಿತ ಭಾಗಗಳು", sub: "ರೋಗಗ್ರಸ್ತ ಭಾಗಗಳನ್ನು ಗುರುತಿಸಿ, ಹಾನಿಯ ಪ್ರಮಾಣಕ್ಕೆ ತಕ್ಕಂತೆ ಬಣ್ಣ ನೀಡಲಾಗಿದೆ.", severe: "ತೀವ್ರ", moderate: "ಮಧ್ಯಮ", mild: "ಸೌಮ್ಯ", healthy: "ಆರೋಗ್ಯಕರ (ಬದಲಾಯಿಸಿಲ್ಲ)", most: "ಅತಿ ಹೆಚ್ಚು ಬಾಧಿತ ಭಾಗ", total: "ಎಲೆ ಬಾಧಿತ", patches: "ಕಂಡ ಕಲೆಗಳು", ofLeaf: "ಎಲೆಯ", none: "ಈ ಎಲೆಯಲ್ಲಿ ರೋಗಗ್ರಸ್ತ ಕಲೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ." },
+  bn: { title: "আক্রান্ত অংশ", sub: "রোগাক্রান্ত অংশগুলি চিহ্নিত ও ক্ষতির মাত্রা অনুযায়ী রং করা হয়েছে।", severe: "গুরুতর", moderate: "মাঝারি", mild: "হালকা", healthy: "সুস্থ (অপরিবর্তিত)", most: "সবচেয়ে বেশি আক্রান্ত অংশ", total: "পাতা আক্রান্ত", patches: "দাগ পাওয়া গেছে", ofLeaf: "পাতার", none: "এই পাতায় কোনো রোগাক্রান্ত দাগ পাওয়া যায়নি।" },
+};
+
+function AffectedAreas({ data, lang }) {
+  if (!data) return null;
+  const a = AFF[lang] || AFF.en;
+  const rows = [["severe", "#D7301F"], ["moderate", "#F28C28"], ["mild", "#F5D033"]];
+  return (
+    <section className="affected">
+      <div className="affected-img">
+        <img src={`data:image/png;base64,${data.png_b64}`} alt={a.title} />
+      </div>
+      <div className="affected-info">
+        <h3>{a.title}</h3>
+        <p className="muted">{a.sub}</p>
+        {data.patches === 0 ? <p>{a.none}</p> : (<>
+          <div className="aff-stats">
+            <div><span>{a.total}</span><b>{data.total}%</b></div>
+            <div><span>{a.patches}</span><b>{data.patches}</b></div>
+          </div>
+          <ul className="aff-legend">
+            {rows.map(([k, c]) => (
+              <li key={k}><i style={{ background: c }} /><span>{a[k]}</span><b>{data.by_level[k]}% {a.ofLeaf}</b></li>
+            ))}
+            <li><i style={{ background: "#3E8A2A" }} /><span>{a.healthy}</span></li>
+            {data.most && <li><i className="box" /><span>{a.most}</span><b>{a[data.most.level]}, {data.most.share}%</b></li>}
+          </ul>
+        </>)}
+      </div>
+    </section>
+  );
+}
+
 export default function Scan({ meta, lang, t, onResult, onGuide }) {
   const trained = meta.mode === "trained";
   const CURATED = ["tomato", "potato", "rice", "wheat"].filter((k) => meta.crops[k]);
@@ -207,7 +244,8 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
           {res.detected_crop && meta.crops[res.detected_crop] && (
             <p className="note warn">{t.mismatch.replace("{crop}", pick(meta.crops[res.detected_crop].name, lang))}</p>
           )}
-          {res.ood ? (
+          {res.ood ? (<>
+            {!res.not_leaf && <AffectedAreas data={res.affected} lang={lang} />}
             <div className="advice">
               <div>
                 <h3>{t.oodGuesses}</h3>
@@ -218,7 +256,7 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
                 </ul>
               </div>
             </div>
-          ) : (<>
+          </>) : (<>
           <div className="result-grid">
             <div className="verdict">
               <Gauge score={res.risk.score} level={res.risk.level} label={`${t.risk}: ${t[res.risk.level]}`} caption={t.of100} />
@@ -237,6 +275,8 @@ export default function Scan({ meta, lang, t, onResult, onGuide }) {
 
             <Compare before={preview} after={`data:image/png;base64,${res.heatmap_png_b64}`} t={t} />
           </div>
+
+          <AffectedAreas data={res.affected} lang={lang} />
 
           <FieldConditions res={res} meta={meta} lang={lang} t={t} />
 
